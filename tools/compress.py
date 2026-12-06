@@ -382,10 +382,13 @@ if __name__ == "__main__":
 
     if args.action == "rle":
         raw, size = decomp_rle(rom.data, addr)
-        print(f"{len(raw):X}\t{size:X}")
+        print(f"0x{len(raw):X}\t0x{size:X}")
     elif args.action == "lz":
         raw, size = decomp_lz77(rom.data, addr)
-        print(f"{len(raw):X}\t{size:X}")
+        print(f"0x{len(raw):X}\t0x{size:X}")
     elif args.action == "is_lz":
         size = is_lz77(rom.data, addr)
-        print(f"{size:X}")
+        u32_size = size // 4
+        if size % 4 != 0:
+            u32_size += 1
+        print(f"0x{size:X} (u32[{u32_size}])")

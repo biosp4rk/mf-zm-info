@@ -66,33 +66,33 @@ def get_control_char_mf(val: int, fmt: TextFormat) -> str:
         if val == 0xB001:
             text = "SAMUS_FACE"
         elif val == 0xB002:
-            text = "SA-X_FACE"
+            text = "SA_X_FACE"
         elif val == 0xB003:
             text = "GAME_START"
     elif msn == 0xC:
-        # TODO: Investigate more
-        return "END_CONVO"
+        return "FORCE_END"
     elif msn == 0xE:
         msb = val >> 8
         if msb == 0xE0:
             if val == 0xE000:
                 text = "TARGET"
-            # TODO: 0xE001
+            elif val == 0xE001:
+                text = "TARGET_WAIT"
         elif msb == 0xE1:
-            text = "WAIT"
+            text = "DELAY"
             arg_val = val & 0xFF
         elif msb == 0xE2:
             if val == 0xE200:
-                text = "ADAM"
+                text = "SPEAKER_ADAM"
             elif val == 0xE201:
-                text = "SAMUS"
+                text = "SPEAKER_SAMUS"
             elif val == 0xE202:
-                text = "FEDERATION"
+                text = "SPEAKER_FEDERATION"
         elif msb == 0xE3:
             if val == 0xE300:
-                text = "POPUP_OPEN"
+                text = "POP_UP_OPEN"
             elif val == 0xE301:
-                text = "POPUP_CLOSE"
+                text = "POP_UP_CLOSE"
     elif msn == 0xF:
         if val == 0xFB00:
             text = "OBJECTIVE" # TODO: Allow adding newline
@@ -104,7 +104,7 @@ def get_control_char_mf(val: int, fmt: TextFormat) -> str:
             if fmt == TextFormat.MAGE:
                 return "\n"
             else:
-                return "\\n"
+                return r"\n"
         elif val == 0xFF00:
             text = "END"
     return get_formatted_control_char(text, arg_val, fmt)
@@ -126,7 +126,7 @@ def get_control_char_zm(val: int, fmt: TextFormat) -> str:
         text = "INDENT"
         arg_val = val & 0xFF
     elif msb == 0xE1:
-        text = "WAIT"
+        text = "DELAY"
         arg_val = val & 0xFF
     elif msb == 0xFC:
         text = "AWAIT_INPUT" # TODO: Allow adding newline
