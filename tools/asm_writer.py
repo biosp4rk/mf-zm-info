@@ -420,8 +420,7 @@ class AsmWriter:
         return label
 
     def _classify_value(self, val: int) -> LabelType:
-        if ((val >= 0x2000000 and val < 0x2040000) or
-            (val >= 0x3000000 and val < 0x3008000)):
+        if val >= 0x3000000 and val < 0x3008000:
             return LabelType.Ram
         if self.rom.code_start(True) <= val < self.rom.data_end(True):
             if val < self.rom.code_end(True):
