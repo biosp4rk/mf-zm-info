@@ -16,6 +16,9 @@
 - name: BombChainType
   type: u8
   loc: include/constants/block.h:64
+- name: BslExplodingOamType
+  type: u8
+  loc: include/cutscenes/bsl_exploding.h:8
 - name: CaaDamageType
   type: u8
   loc: include/constants/block.h:32
@@ -52,18 +55,57 @@
 - name: DiedOnSr388CollisionSubstage
   type: u8
   loc: include/cutscenes/died_from_sr388_collision.h:16
+- name: ElevatorMonologueOamType
+  type: u8
+  loc: include/cutscenes/monologue.h:8
 - name: EndingBslCrashingOamType
   type: u8
   loc: include/constants/ending_cutscene.h:6
 - name: EndingDialogueOamType
   type: u8
   loc: include/constants/ending_cutscene.h:18
+- name: EraseSramInputAction
+  type: u32
+  loc: include/constants/menus/erase_sram.h:18
+- name: EraseSramOamId
+  type: u8
+  loc: include/constants/menus/erase_sram.h:24
+- name: EraseSramOption
+  type: u8
+  loc: include/constants/menus/erase_sram.h:7
+- name: EraseSramSound
+  type: u32
+  loc: include/constants/menus/erase_sram.h:36
+- name: FederationDispatchOamType
+  type: u8
+  loc: include/cutscenes/federation_dispatch.h:8
+- name: FederationMonologueOamType
+  type: u8
+  loc: include/cutscenes/monologue.h:22
+- name: FileSelectOamType
+  type: u8
+  loc: include/constants/menus/file_select.h:58
 - name: Func_T
   type: void (*)(void)
   loc: include/types.h:114
+- name: GameOverOamFunc_T
+  type: void (*)(struct GameOverOam*)
+  loc: include/structs/game_over.h:7
+- name: GameOverOamType
+  type: u8
+  loc: include/menus/game_over.h:18
+- name: GameOverOption
+  type: u8
+  loc: include/menus/game_over.h:12
+- name: GameOverStage
+  type: u8
+  loc: include/menus/game_over.h:7
 - name: HazeFunc_T
   type: u32 (*)(void)
   loc: include/structs/haze.h:7
+- name: InternalMonologueOamType
+  type: u8
+  loc: include/cutscenes/monologue.h:17
 - name: IntroArrivingAtBslOamType
   type: u8
   loc: include/constants/new_file_intro.h:75
@@ -85,9 +127,15 @@
 - name: Language
   type: s8
   loc: include/constants/game_state.h:7
+- name: MiscCutsceneOamFunc_T
+  type: void (*)(struct MiscCutsceneOam*)
+  loc: include/structs/misc_cutscene.h:7
 - name: MonochromeFading
   type: u8
   loc: include/constants/color_fading.h:42
+- name: MonologueOamFunc_T
+  type: void (*)(struct MonologueOam*)
+  loc: include/structs/monologue.h:10
 - name: MultiSpriteDataInfo_T
   type: const s16 (*)[0x3]
   loc: include/structs/sprite.h:22
@@ -97,6 +145,9 @@
 - name: PowerBombState
   type: u8
   loc: include/structs/power_bomb.h:8
+- name: RestrictedLabDetachingOamType
+  type: u8
+  loc: include/cutscenes/restricted_lab_detaching.h:17
 - name: SaXElevatorFunc_T
   type: u8 (*)(void)
   loc: include/structs/sa_x.h:70

@@ -21,10 +21,22 @@
     type: struct CutsceneData
   - name: ending
     type: struct EndingData
+  - name: fileSelect
+    type: struct FileSelectData
+  - name: gameOver
+    type: struct GameOverData
+  - name: monologue
+    type: struct MonologueData
+  - name: miscCutscene
+    type: struct MiscCutsceneData
+  - name: eraseSram
+    type: struct EraseSramData
+  - name: unused
+    type: struct NonGameplayRamUnused
   - name: size
     type: u8
     count: 0x540
-  loc: include/globals.h:17
+  loc: include/globals.h:23
 - name: OamData
   size: 0x8
   vars:
@@ -33,3 +45,12 @@
   - name: all
     type: struct OamData__all
   loc: include/oam.h:110
+- name: SpecialCutsceneRandomNumber
+  size: 0x2
+  vars:
+  - name: whole
+    type: u16
+  - name: split
+    type: u8
+    count: 0x2
+  loc: include/structs/cutscene.h:80

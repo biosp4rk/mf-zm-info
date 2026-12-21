@@ -6,7 +6,7 @@
     J: 0x3000000
     C: 0x3000000
     B: 0x3000000
-  loc: include/globals.h:96
+  loc: include/globals.h:114
 - name: gFrameCounter16Bit
   type: u16
   addr:
@@ -15,7 +15,7 @@
     J: 0x3000002
     C: 0x3000002
     B: 0x3000002
-  loc: include/globals.h:85
+  loc: include/globals.h:103
 - name: gStereoFlag
   type: u8
   addr:
@@ -39,7 +39,7 @@
     J: 0x3000008
     C: 0x3000008
     B: 0x3000006
-  loc: include/globals.h:121
+  loc: include/globals.h:139
 - name: gWrittenToDispcnt
   type: u16
   addr:
@@ -80,7 +80,7 @@
     J: 0x3000010
     C: 0x3000010
     B: 0x300000E
-  loc: include/globals.h:161
+  loc: include/globals.h:179
 - name: gLanguage
   type: s8
   addr:
@@ -89,7 +89,7 @@
     J: 0x3000014
     C: 0x3000014
     B: 0x3000011
-  loc: include/globals.h:132
+  loc: include/globals.h:150
 - name: gGameCompletion
   type: struct GameCompletion
   addr:
@@ -98,7 +98,7 @@
     J: 0x3000018
     C: 0x3000018
     B: 0x3000014
-  loc: include/globals.h:139
+  loc: include/globals.h:157
 - name: gMonochromeFading
   type: u8
   addr:
@@ -107,7 +107,7 @@
     J: 0x300001C
     C: 0x300001C
     B: 0x300002C
-  loc: include/globals.h:227
+  loc: include/globals.h:246
 - name: gWhichBgPositionIsWrittenToBg3Ofs
   type: u8
   addr:
@@ -116,7 +116,7 @@
     J: 0x300001D
     C: 0x300001D
     B: 0x300002D
-  loc: include/globals.h:228
+  loc: include/globals.h:247
 - name: gSamusOnTopOfBackgrounds
   type: u8
   addr:
@@ -125,7 +125,7 @@
     J: 0x300001E
     C: 0x300001E
     B: 0x300002E
-  loc: include/globals.h:119
+  loc: include/globals.h:137
 - name: gAbilityCount
   type: u8
   addr:
@@ -184,7 +184,7 @@
     J: 0x3000025
     C: 0x3000025
     B: 0x3000033
-  loc: include/globals.h:77
+  loc: include/globals.h:95
 - name: gDisableScrolling
   type: u8
   addr:
@@ -202,7 +202,7 @@
     J: 0x3000027
     C: 0x3000027
     B: 0x3000035
-  loc: include/globals.h:126
+  loc: include/globals.h:144
 - name: gSkipDoorTransition
   type: u8
   addr:
@@ -211,7 +211,7 @@
     J: 0x3000029
     C: 0x3000029
     B: 0x3000037
-  loc: include/globals.h:229
+  loc: include/globals.h:248
 - name: gDisableSoftReset
   type: u8
   addr:
@@ -220,7 +220,7 @@
     J: 0x300002A
     C: 0x300002A
     B: 0x3000038
-  loc: include/globals.h:101
+  loc: include/globals.h:119
 - name: gCollectingTank
   type: bools8
   addr:
@@ -244,7 +244,7 @@
     J: 0x3000030
     C: 0x3000030
     B: 0x300003E
-  loc: include/globals.h:234
+  loc: include/globals.h:253
 - name: gDisablePauseFlag
   type: s8
   addr:
@@ -253,7 +253,7 @@
     J: 0x3000031
     C: 0x3000031
     B: 0x300003F
-  loc: include/globals.h:127
+  loc: include/globals.h:145
 - name: gCurrentArea
   type: u8
   addr:
@@ -294,7 +294,7 @@
     J: 0x3000036
     C: 0x3000036
     B: 0x3000044
-  loc: include/globals.h:117
+  loc: include/globals.h:135
 - name: gMinimapX
   type: u8
   addr:
@@ -330,7 +330,7 @@
     J: 0x300004A
     C: 0x300004A
     B: 0x3000058
-  loc: include/globals.h:216
+  loc: include/globals.h:235
 - name: gDoorUnlockTimer
   type: s8
   addr:
@@ -371,7 +371,7 @@
     J: 0x3000050
     C: 0x3000050
     B: 0x300005E
-  loc: include/globals.h:93
+  loc: include/globals.h:111
 - name: gQueuedEventBasedEffect
   type: u8
   addr:
@@ -380,7 +380,17 @@
     J: 0x3000051
     C: 0x3000051
     B: 0x300005F
-  loc: include/globals.h:94
+  loc: include/globals.h:112
+- name: gNavTargetLocation
+  type: u8
+  addr:
+    U: 0x300004C
+  loc: include/structs/menus/pause_screen.h:220
+- name: gNavTargetArea
+  type: u8
+  addr:
+    U: 0x300004D
+  loc: include/structs/menus/pause_screen.h:221
 - name: gScreenShakeXOffset
   type: u8
   addr:
@@ -403,7 +413,7 @@
   type: u16
   addr:
     U: 0x3000050
-  loc: include/globals.h:273
+  loc: include/globals.h:292
 - name: gSpritesetNumber
   type: u8
   addr:
@@ -412,7 +422,7 @@
     J: 0x3000058
     C: 0x3000058
     B: 0x3000066
-  loc: include/globals.h:115
+  loc: include/globals.h:133
 - name: gCurrentClipdataAffectingAction
   type: u8
   addr:
@@ -459,7 +469,7 @@
     J: 0x300006A
     C: 0x300006A
     B: 0x3000078
-  loc: include/globals.h:91
+  loc: include/globals.h:109
 - name: gHazeInfo
   type: struct Haze
   addr:
@@ -477,7 +487,7 @@
     J: 0x3000074
     C: 0x3000074
     B: 0x3000084
-  loc: include/globals.h:205
+  loc: include/globals.h:224
 - name: gBackgroundsData
   type: struct BackgroundsData
   addr:
@@ -513,7 +523,7 @@
     J: 0x30000CC
     C: 0x30000CC
     B: 0x30000DC
-  loc: include/globals.h:159
+  loc: include/globals.h:177
 - name: gSaXSpawnPosition
   type: struct RawCoordsX
   addr:
@@ -531,7 +541,7 @@
     J: 0x30000EC
     C: 0x30000EC
     B: 0x30000FC
-  loc: include/globals.h:149
+  loc: include/globals.h:167
 - name: gScreenShakeY
   type: struct ScreenShake
   addr:
@@ -840,15 +850,16 @@
     C: 0x30007DA
     B: 0x30007BA
   loc: include/structs/sprite.h:111
-- name: gSaXVision
-  type: struct SaXVision
+- name: gSpriteDrawOrder
+  type: u8
+  count: 0x18
   addr:
     U: 0x30007A7
     E: 0x30007A7
     J: 0x30007DB
     C: 0x30007DB
     B: 0x30007BB
-  loc: include/structs/sa_x.h:75
+  loc: include/structs/sprite.h:103
 - name: gUnk_30007c0
   type: u16
   count: 0x18
@@ -1101,7 +1112,7 @@
     J: 0x3000BB8
     C: 0x3000BB8
     B: 0x3000B98
-  loc: include/globals.h:86
+  loc: include/globals.h:104
 - name: gUnk_3000b85
   type: u8
   addr:
@@ -1125,7 +1136,7 @@
     C: 0x3000BBB
     B: 0x3000B9B
   loc: include/structs/event.h:49
-- name: gPreviousNavigationConversation
+- name: gPreviousNavConversation
   type: u8
   addr:
     U: 0x3000B88
@@ -1161,7 +1172,7 @@
     J: 0x3000BBF
     C: 0x3000BBF
     B: 0x3000B9F
-  loc: include/globals.h:88
+  loc: include/globals.h:106
 - name: gMostRecentSaveFile
   type: u8
   addr:
@@ -1179,7 +1190,13 @@
     J: 0x3000BC3
     C: 0x3000BC3
     B: 0x3000BA3
-  loc: include/globals.h:90
+  loc: include/globals.h:108
+- name: gSaveFilesInfo
+  type: struct SaveFileInfo
+  count: 0x3
+  addr:
+    U: 0x3000B94
+  loc: include/globals.h:328
 - name: gBootDebugOptions
   type: struct BootDebugOptions
   addr:
@@ -1197,7 +1214,7 @@
     J: 0x3000C10
     C: 0x3000C10
     B: 0x3000BE0
-  loc: include/globals.h:87
+  loc: include/globals.h:105
 - name: gMainGameMode
   type: s16
   addr:
@@ -1206,7 +1223,7 @@
     J: 0x3000C12
     C: 0x3000C12
     B: 0x3000BE2
-  loc: include/globals.h:80
+  loc: include/globals.h:98
 - name: gSubGameMode1
   type: s16
   addr:
@@ -1215,7 +1232,7 @@
     J: 0x3000C14
     C: 0x3000C14
     B: 0x3000BE4
-  loc: include/globals.h:81
+  loc: include/globals.h:99
 - name: gSubGameMode2
   type: s8
   addr:
@@ -1224,7 +1241,7 @@
     J: 0x3000C16
     C: 0x3000C16
     B: 0x3000BE6
-  loc: include/globals.h:82
+  loc: include/globals.h:100
 - name: gUnk_3000be3
   type: bools8
   addr:
@@ -1233,7 +1250,7 @@
     J: 0x3000C17
     C: 0x3000C17
     B: 0x3000BE7
-  loc: include/globals.h:89
+  loc: include/globals.h:107
 - name: gClearedEveryFrame
   type: u8
   addr:
@@ -1242,7 +1259,7 @@
     J: 0x3000C18
     C: 0x3000C18
     B: 0x3000BE8
-  loc: include/globals.h:78
+  loc: include/globals.h:96
 - name: gFrameCounter8Bit
   type: u8
   addr:
@@ -1251,7 +1268,7 @@
     J: 0x3000C19
     C: 0x3000C19
     B: 0x3000BE9
-  loc: include/globals.h:84
+  loc: include/globals.h:102
 - name: gVBlankRequestFlag
   type: vu16
   addr:
@@ -1260,7 +1277,7 @@
     J: 0x3000C1A
     C: 0x3000C1A
     B: 0x3000BEA
-  loc: include/globals.h:79
+  loc: include/globals.h:97
 - name: gInterruptCode
   type: u8
   count: 0x200
@@ -1271,7 +1288,7 @@
     J: 0x3000C1C
     C: 0x3000C1C
     B: 0x3000BEC
-  loc: include/globals.h:151
+  loc: include/globals.h:169
 - name: gOamData
   type: union OamData
   count: 0xA0
@@ -1291,7 +1308,7 @@
     J: 0x300121C
     C: 0x300121C
     B: 0x30011EC
-  loc: include/globals.h:97
+  loc: include/globals.h:115
 - name: gButtonInputCopy
   type: u16
   cat: flags
@@ -1301,7 +1318,7 @@
     J: 0x300121E
     C: 0x300121E
     B: 0x30011EE
-  loc: include/globals.h:99
+  loc: include/globals.h:117
 - name: gChangedInput
   type: u16
   cat: flags
@@ -1311,7 +1328,7 @@
     J: 0x3001220
     C: 0x3001220
     B: 0x30011F0
-  loc: include/globals.h:100
+  loc: include/globals.h:118
 - name: gNextOamSlot
   type: u8
   addr:
@@ -1339,7 +1356,7 @@
     J: 0x3001240
     C: 0x3001240
     B: 0x3001210
-  loc: include/globals.h:231
+  loc: include/globals.h:250
 - name: gWrittenToMosaic_L
   type: u16
   addr:
@@ -1348,7 +1365,7 @@
     J: 0x3001242
     C: 0x3001242
     B: 0x3001212
-  loc: include/globals.h:232
+  loc: include/globals.h:251
 - name: gWrittenToBldy
   type: u16
   addr:
@@ -1357,7 +1374,7 @@
     J: 0x3001252
     C: 0x3001252
     B: 0x3001222
-  loc: include/globals.h:124
+  loc: include/globals.h:142
 - name: gWrittenToBldalpha_Eva
   type: u16
   addr:
@@ -1366,7 +1383,7 @@
     J: 0x3001254
     C: 0x3001254
     B: 0x3001224
-  loc: include/globals.h:122
+  loc: include/globals.h:140
 - name: gWrittenToBldalpha_Evb
   type: u16
   addr:
@@ -1375,7 +1392,7 @@
     J: 0x3001256
     C: 0x3001256
     B: 0x3001226
-  loc: include/globals.h:123
+  loc: include/globals.h:141
 - name: gBg0XPosition
   type: u16
   addr:
@@ -1384,7 +1401,7 @@
     J: 0x3001258
     C: 0x3001258
     B: 0x3001228
-  loc: include/globals.h:103
+  loc: include/globals.h:121
 - name: gBg0YPosition
   type: u16
   addr:
@@ -1393,7 +1410,7 @@
     J: 0x300125A
     C: 0x300125A
     B: 0x300122A
-  loc: include/globals.h:104
+  loc: include/globals.h:122
 - name: gBg1XPosition
   type: u16
   addr:
@@ -1402,7 +1419,7 @@
     J: 0x300125C
     C: 0x300125C
     B: 0x300122C
-  loc: include/globals.h:105
+  loc: include/globals.h:123
 - name: gBg1YPosition
   type: u16
   addr:
@@ -1411,7 +1428,7 @@
     J: 0x300125E
     C: 0x300125E
     B: 0x300122E
-  loc: include/globals.h:106
+  loc: include/globals.h:124
 - name: gBg2XPosition
   type: u16
   addr:
@@ -1420,7 +1437,7 @@
     J: 0x3001260
     C: 0x3001260
     B: 0x3001230
-  loc: include/globals.h:107
+  loc: include/globals.h:125
 - name: gBg2YPosition
   type: u16
   addr:
@@ -1429,7 +1446,7 @@
     J: 0x3001262
     C: 0x3001262
     B: 0x3001232
-  loc: include/globals.h:108
+  loc: include/globals.h:126
 - name: gBg3XPosition
   type: u16
   addr:
@@ -1438,7 +1455,7 @@
     J: 0x3001264
     C: 0x3001264
     B: 0x3001234
-  loc: include/globals.h:109
+  loc: include/globals.h:127
 - name: gBg3YPosition
   type: u16
   addr:
@@ -1447,17 +1464,22 @@
     J: 0x3001266
     C: 0x3001266
     B: 0x3001236
-  loc: include/globals.h:110
+  loc: include/globals.h:128
 - name: gUnk_3001234
   type: u16
   addr:
     U: 0x3001234
-  loc: include/globals.h:112
+  loc: include/globals.h:130
 - name: gUnk_3001236
   type: u16
   addr:
     U: 0x3001236
-  loc: include/globals.h:113
+  loc: include/globals.h:131
+- name: gCutsceneOamAffineIndex
+  type: u8
+  addr:
+    U: 0x3001238
+  loc: include/structs/cutscene.h:78
 - name: gDemoState
   type: u8
   addr:
@@ -1650,7 +1672,7 @@
     J: 0x3001484
     C: 0x3001484
     B: 0x3001454
-  loc: include/globals.h:225
+  loc: include/globals.h:244
 - name: gSaXData
   type: struct SaXData
   addr:
@@ -1677,7 +1699,7 @@
     J: 0x30014B8
     C: 0x30014B8
     B: 0x3001488
-  loc: include/globals.h:27
+  loc: include/globals.h:39
 - name: gVBlankCallback
   type: Func_T
   cat: thumb
@@ -1915,7 +1937,7 @@
     J: 0x3004D4C
     C: 0x3004D4C
     B: 0x3004D5C
-  loc: include/globals.h:98
+  loc: include/globals.h:116
 - name: gSamusPalette
   type: u16
   count: 0x30
@@ -2096,22 +2118,22 @@
   type: u16
   addr:
     U: 0x3004E3E
-  loc: include/globals.h:129
+  loc: include/globals.h:147
 - name: gBg1CntDuringDoorTransition
   type: u16
   addr:
     U: 0x3004E40
-  loc: include/globals.h:130
+  loc: include/globals.h:148
 - name: gUnk_3004e42
   type: u8
   addr:
     U: 0x3004E42
-  loc: include/globals.h:274
+  loc: include/globals.h:293
 - name: gUnk_3004e44
   type: struct Unk_3004e44
   addr:
     U: 0x3004E44
-  loc: include/globals.h:282
+  loc: include/globals.h:301
 - name: gUnk_3004e48
   type: u8
   count: 0x2
@@ -2158,7 +2180,7 @@
   type: struct EventBasedEffectInfo
   addr:
     U: 0x3004FA0
-  loc: include/globals.h:289
+  loc: include/globals.h:308
 - name: gLastTankCollected
   type: struct LastTankCollected
   addr:
@@ -2179,7 +2201,7 @@
   type: struct DefaultTransparency
   addr:
     U: 0x3004FBC
-  loc: include/globals.h:214
+  loc: include/globals.h:233
 - name: gAnimatedPaletteTiming
   type: struct AnimatedPaletteTiming
   addr:
@@ -2272,7 +2294,12 @@
   type: struct MaintainedInput
   addr:
     U: 0x3005400
-  loc: include/structs/menus/pause_screen.h:191
+  loc: include/structs/menus/pause_screen.h:223
+- name: gSpecialCutsceneRandomNumber
+  type: union SpecialCutsceneRandomNumber
+  addr:
+    U: 0x3005404
+  loc: include/structs/cutscene.h:85
 - name: gTrackData3
   type: struct TrackData
   addr:
@@ -2322,4 +2349,4 @@
     J: 0x3007FFC
     C: 0x3007FFC
     B: 0x3007FFC
-  loc: include/globals.h:152
+  loc: include/globals.h:170

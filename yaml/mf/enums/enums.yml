@@ -40,7 +40,7 @@
     val: 0x12
   - name: ABILITY_COUNT_END
     val: 0x13
-  loc: include/constants/event.h:403
+  loc: include/constants/event.h:338
 - name: AnimatedGfxId
   vals:
   - name: ANIMATED_GFX_ID_CRYSTAL
@@ -301,7 +301,22 @@
     val: 0x1
   - name: BG_PAL_ROW_ANIMATED
     val: 0xF
-  loc: include/globals.h:37
+  loc: include/globals.h:55
+- name: BeamFlags
+  vals:
+  - name: BF_NONE
+    val: 0x0
+  - name: BF_CHARGE_BEAM
+    val: 0x1
+  - name: BF_WIDE_BEAM
+    val: 0x2
+  - name: BF_PLASMA_BEAM
+    val: 0x4
+  - name: BF_WAVE_BEAM
+    val: 0x8
+  - name: BF_ICE_BEAM
+    val: 0x10
+  loc: include/constants/samus.h:268
 - name: Bg0MovementType
   vals:
   - name: BG0_MOVEMENT_NONE
@@ -913,6 +928,19 @@
   - name: BOX_POSE_FINAL_JUMP
     val: 0x4E
   loc: src/sprites_AI/box.c:19
+- name: BslExplodingOamType_
+  vals:
+  - name: BSL_EXPLODING_OAM_TYPE_NONE
+    val: 0x0
+  - name: BSL_EXPLODING_OAM_TYPE_SCROLLER
+    val: 0x1
+  - name: BSL_EXPLODING_OAM_TYPE_BSL_CLOSE_UP
+    val: 0x14
+  - name: BSL_EXPLODING_OAM_TYPE_BSL_FAR
+    val: 0x15
+  - name: BSL_EXPLODING_OAM_TYPE_EXPLOSIONS
+    val: 0x16
+  loc: include/cutscenes/bsl_exploding.h:8
 - name: CaaDamageType_
   vals:
   - name: CAA_DAMAGE_TYPE_NONE
@@ -3715,7 +3743,9 @@
     val: 0x7
   - name: CUTSCENE_MONOLOGUE_END
     val: 0x8
-  - name: CUTSCENE_SECRET_CONVERSATION
+  - name: CUTSCENE_MONOLOGUE_COUNT
+    val: 0x9
+  - name: CUTSCENE_FEDERATION_DISPATCH
     val: 0x9
   - name: CUTSCENE_RESTRICTED_LAB_DETACHING
     val: 0xA
@@ -3725,7 +3755,7 @@
     val: 0xC
   - name: CUTSCENE_END
     val: 0xD
-  loc: include/globals.h:173
+  loc: include/globals.h:191
 - name: DachoraHeadMovement
   desc: Handles dachora doing a head movement
   vals:
@@ -3928,6 +3958,21 @@
   - name: ELEVATOR_END
     val: 0xB
   loc: include/constants/connection.h:59
+- name: ElevatorMonologueOamType_
+  vals:
+  - name: ELEVATOR_MONOLOGUE_OAM_TYPE_NONE
+    val: 0x0
+  - name: ELEVATOR_MONOLOGUE_OAM_TYPE_CURSOR
+    val: 0x1
+  - name: ELEVATOR_MONOLOGUE_OAM_TYPE_SAMUS
+    val: 0x2
+  - name: ELEVATOR_MONOLOGUE_OAM_TYPE_SAMUS_OBJ_WINDOW
+    val: 0x3
+  - name: ELEVATOR_MONOLOGUE_OAM_TYPE_SCROLLER_UP
+    val: 0x4
+  - name: ELEVATOR_MONOLOGUE_OAM_TYPE_SCROLLER_DOWN
+    val: 0x5
+  loc: include/cutscenes/monologue.h:8
 - name: EndingBslCrashingOamType_
   vals:
   - name: ENDING_BSL_CRASHING_OAM_TYPE_FALLING_BSL
@@ -4024,6 +4069,64 @@
   - name: ENV_REQUEST_BREATHING_BUBBLES
     val: 0x5
   loc: include/constants/samus.h:161
+- name: EraseSramInputAction_
+  vals:
+  - name: ERASE_SRAM_INPUT_ACTION_NONE
+    val: 0x0
+  - name: ERASE_SRAM_INPUT_ACTION_ERASING
+    val: 0x1
+  - name: ERASE_SRAM_INPUT_ACTION_OPENING_SUB_WINDOW
+    val: 0x2
+  loc: include/constants/menus/erase_sram.h:18
+- name: EraseSramOamId_
+  vals:
+  - name: ERASE_SRAM_OAM_ID_NONE
+    val: 0x0
+  - name: ERASE_SRAM_OAM_ID_CURSOR_IDLE
+    val: 0x1
+  - name: ERASE_SRAM_OAM_ID_CURSOR_SELECTING
+    val: 0x2
+  - name: ERASE_SRAM_OAM_ID_PROMPT_WINDOW_NO_SELECTED
+    val: 0x3
+  - name: ERASE_SRAM_OAM_ID_PROMPT_WINDOW_YES_SELECTED
+    val: 0x4
+  - name: ERASE_SRAM_OAM_ID_CONFIRM_WINDOW_NO_SELECTED
+    val: 0x5
+  - name: ERASE_SRAM_OAM_ID_CONFIRM_WINDOW_YES_SELECTED
+    val: 0x6
+  - name: ERASE_SRAM_OAM_ID_COUNT
+    val: 0x7
+  loc: include/constants/menus/erase_sram.h:24
+- name: EraseSramOption_
+  vals:
+  - name: ERASE_SRAM_OPTION_QUESTION_NO
+    val: 0x0
+  - name: ERASE_SRAM_OPTION_QUESTION_YES
+    val: 0x1
+  - name: ERASE_SRAM_OPTION_CONFIRM_NO
+    val: 0x2
+  - name: ERASE_SRAM_OPTION_CONFIRM_YES
+    val: 0x3
+  - name: ERASE_SRAM_OPTION_COUNT
+    val: 0x4
+  - name: ERASE_SRAM_OPTION_CHANGED_FLAG
+    val: 0x80
+  loc: include/constants/menus/erase_sram.h:7
+- name: EraseSramSound_
+  vals:
+  - name: ERASE_SRAM_SOUND_NONE
+    val: 0x0
+  - name: ERASE_SRAM_SOUND_CONFIRM
+    val: 0x1
+  - name: ERASE_SRAM_SOUND_SELECT_YES
+    val: 0x2
+  - name: ERASE_SRAM_SOUND_REFUSE
+    val: 0x3
+  - name: ERASE_SRAM_SOUND_CURSOR
+    val: 0x4
+  - name: ERASE_SRAM_SOUND_COUNT
+    val: 0x5
+  loc: include/constants/menus/erase_sram.h:36
 - name: EscapeStatus
   vals:
   - name: ESCAPE_STATUS_NONE
@@ -4175,9 +4278,9 @@
     val: 0x29
   - name: EVENT_LEFT_NAVIGATION_ROOM
     val: 0x2A
-  - name: EVENT_SECRET_CONVERSATION
+  - name: EVENT_FEDERATION_DISPATCH
     val: 0x2B
-  - name: EVENT_SECRET_CONVERSATION_OVER
+  - name: EVENT_FEDERATION_DISPATCH_OVER
     val: 0x2C
   - name: EVENT_SKIPPED_BY_USING_NOC_NAVIGATION_ROOM
     val: 0x2D
@@ -4377,7 +4480,131 @@
     val: 0x17
   - name: EVENT_EFFECT_80
     val: 0x80
-  loc: include/constants/event.h:373
+  loc: include/constants/event.h:308
+- name: FederationDispatchOamType_
+  vals:
+  - name: FEDERATION_DISPATCH_OAM_TYPE_NONE
+    val: 0x0
+  - name: FEDERATION_DISPATCH_OAM_TYPE_NAVIGATION_PAD
+    val: 0x1
+  - name: FEDERATION_DISPATCH_OAM_TYPE_NAVIGATION_PANEL_GLOW
+    val: 0x2
+  - name: FEDERATION_DISPATCH_OAM_TYPE_NAVIGATION_PANEL
+    val: 0x3
+  - name: FEDERATION_DISPATCH_OAM_TYPE_NAVIGATION_SCREEN
+    val: 0x4
+  loc: include/cutscenes/federation_dispatch.h:8
+- name: FederationMonologueOamType_
+  vals:
+  - name: FEDERATION_MONOLOGUE_OAM_TYPE_NONE
+    val: 0x0
+  - name: FEDERATION_MONOLOGUE_OAM_TYPE_CURSOR
+    val: 0x1
+  loc: include/cutscenes/monologue.h:22
+- name: FileSelectDispcntAction
+  vals:
+  - name: FILE_SELECT_DISPCNT_ACTION_NONE
+    val: 0x0
+  - name: FILE_SELECT_DISPCNT_ACTION_ENABLE_BG0
+    val: 0x1
+  - name: FILE_SELECT_DISPCNT_ACTION_DISABLE_BG0
+    val: 0x2
+  - name: FILE_SELECT_DISPCNT_ACTION_ENABLE_BG1
+    val: 0x3
+  - name: FILE_SELECT_DISPCNT_ACTION_DISABLE_BG1
+    val: 0x4
+  - name: FILE_SELECT_DISPCNT_ACTION_DISABLE_BG0_BG1
+    val: 0x5
+  loc: include/constants/menus/file_select.h:49
+- name: FileSelectHelmetPosition
+  vals:
+  - name: FILE_SELECT_HELMET_POSITION_FILE_A
+    val: 0x0
+  - name: FILE_SELECT_HELMET_POSITION_FILE_B
+    val: 0x1
+  - name: FILE_SELECT_HELMET_POSITION_FILE_C
+    val: 0x2
+  - name: FILE_SELECT_HELMET_POSITION_SOUND
+    val: 0x3
+  - name: FILE_SELECT_HELMET_POSITION_EXIT
+    val: 0x4
+  loc: include/constants/menus/file_select.h:41
+- name: FileSelectOamType_
+  vals:
+  - name: FILE_SELECT_OAM_TYPE_NONE
+    val: 0x0
+  - name: FILE_SELECT_OAM_TYPE_SAMUS_HEAD
+    val: 0x1
+  - name: FILE_SELECT_OAM_TYPE_CURSOR_1
+    val: 0x2
+  - name: FILE_SELECT_OAM_TYPE_DELETE_ARROW
+    val: 0x3
+  - name: FILE_SELECT_OAM_TYPE_CURSOR_2
+    val: 0x4
+  - name: FILE_SELECT_OAM_TYPE_CURSOR_3
+    val: 0x5
+  - name: FILE_SELECT_OAM_TYPE_AUDIO_LOGOS
+    val: 0x6
+  - name: FILE_SELECT_OAM_TYPE_FILE_OVERLAY
+    val: 0x7
+  - name: FILE_SELECT_OAM_TYPE_FILE_OVERLAY_PART
+    val: 0x8
+  - name: FILE_SELECT_OAM_TYPE_AUDIO_SELECT
+    val: 0x9
+  - name: FILE_SELECT_OAM_TYPE_DOWNWARD_ARROW
+    val: 0xA
+  - name: FILE_SELECT_OAM_TYPE_FILE_ACTION_PANEL
+    val: 0xB
+  - name: FILE_SELECT_OAM_TYPE_COPY_FILE_PANEL
+    val: 0xC
+  - name: FILE_SELECT_OAM_TYPE_ERASE_FILE_PANEL
+    val: 0xD
+  - name: FILE_SELECT_OAM_TYPE_EMPTY_1
+    val: 0xE
+  - name: FILE_SELECT_OAM_TYPE_EMPTY_2
+    val: 0xF
+  - name: FILE_SELECT_OAM_TYPE_EMPTY_3
+    val: 0x10
+  - name: FILE_SELECT_OAM_TYPE_PANEL_UNUSED
+    val: 0x11
+  - name: FILE_SELECT_OAM_TYPE_METROID_ICON_1
+    val: 0x14
+  - name: FILE_SELECT_OAM_TYPE_METROID_ICON_2
+    val: 0x15
+  - name: FILE_SELECT_OAM_TYPE_METROID_ICON_3
+    val: 0x16
+  - name: FILE_SELECT_OAM_TYPE_PANEL
+    val: 0x17
+  - name: FILE_SELECT_OAM_TYPE_CURSOR_4
+    val: 0x18
+  loc: include/constants/menus/file_select.h:58
+- name: FileSelectTextId
+  vals:
+  - name: FST_MENU_OPTIONS
+    val: 0x0
+  - name: FST_FILE_OPTIONS
+    val: 0x1
+  - name: FST_COPY_PROMPT
+    val: 0x2
+  - name: FST_COPY_WARNING
+    val: 0x3
+  - name: FST_ERASE_WARNING
+    val: 0x4
+  - name: FST_SAVE_DATA_A_CORRUPT_BACKUP
+    val: 0x5
+  - name: FST_SAVE_DATA_B_CORRUPT_BACKUP
+    val: 0x6
+  - name: FST_SAVE_DATA_C_CORRUPT_BACKUP
+    val: 0x7
+  - name: FST_SAVE_DATA_A_CORRUPT_ERASE
+    val: 0x8
+  - name: FST_SAVE_DATA_B_CORRUPT_ERASE
+    val: 0x9
+  - name: FST_SAVE_DATA_C_CORRUPT_ERASE
+    val: 0xA
+  - name: FST_COUNT
+    val: 0xB
+  loc: include/constants/menus/file_select.h:6
 - name: FrontWideCameraDirection
   vals:
   - name: FRONT_WIDE_NONE
@@ -4421,7 +4648,32 @@
     val: 0xE
   - name: GAME_MODE_COUNT
     val: 0xF
-  loc: include/globals.h:236
+  loc: include/globals.h:255
+- name: GameOverOamType_
+  vals:
+  - name: GAME_OVER_OAM_TYPE_NONE
+    val: 0x0
+  - name: GAME_OVER_OAM_TYPE_CURSOR
+    val: 0x1
+  - name: GAME_OVER_OAM_TYPE_UNUSED
+    val: 0x2
+  loc: include/menus/game_over.h:18
+- name: GameOverOption_
+  vals:
+  - name: GAME_OVER_OPTION_NONE
+    val: 0x0
+  - name: GAME_OVER_OPTION_RETURN_TO_GAME
+    val: 0x1
+  - name: GAME_OVER_OPTION_GO_TO_TILE
+    val: 0x2
+  loc: include/menus/game_over.h:12
+- name: GameOverStage_
+  vals:
+  - name: GAME_OVER_STAGE_WAIT_FOR_SELECTION
+    val: 0x0
+  - name: GAME_OVER_STAGE_DELAY_AFTER_SELECTION
+    val: 0x1
+  loc: include/menus/game_over.h:7
 - name: GateType
   vals:
   - name: GATE_TYPE_LEFT_THIN
@@ -4501,6 +4753,29 @@
   - name: GROUND_EFFECT_END
     val: 0x6
   loc: include/constants/clipdata.h:32
+- name: GunshipEndPose
+  vals:
+  - name: GUNSHIP_END_POSE_WAITING_TO_ENTER
+    val: 0x17
+  - name: GUNSHIP_END_POSE_ENTERING
+    val: 0x18
+  - name: GUNSHIP_END_POSE_WAITING_FOR_SAMUS
+    val: 0x1A
+  - name: GUNSHIP_END_POSE_LOCKING_SAMUS
+    val: 0x37
+  - name: GUNSHIP_END_POSE_MOVING_LIFTING_SAMUS
+    val: 0x38
+  - name: GUNSHIP_END_POSE_STARTING_ENGINE1
+    val: 0x39
+  - name: GUNSHIP_END_POSE_STARTING_ENGINE2
+    val: 0x3A
+  - name: GUNSHIP_END_POSE_TAKING_OFF
+    val: 0x3B
+  - name: GUNSHIP_END_POSE_DONE
+    val: 0x3C
+  - name: GUNSHIP_END_BEAM_POSE_MOVING_UP
+    val: 0x18
+  loc: src/sprites_AI/gunship_end.c:17
 - name: HabitationGatePose
   vals:
   - name: HABITATION_GATE_OPENING
@@ -4526,7 +4801,7 @@
     val: 0x6
   - name: HATCH_LOCK_COUNT
     val: 0x7
-  loc: include/constants/connection.h:94
+  loc: include/constants/connection.h:75
 - name: HatchState
   vals:
   - name: HATCH_STATE_CLOSED
@@ -4539,7 +4814,7 @@
     val: 0x3
   - name: HATCH_STATE_COUNT
     val: 0x4
-  loc: include/constants/connection.h:106
+  loc: include/constants/connection.h:87
 - name: Hazard
   vals:
   - name: HAZARD_NONE
@@ -4601,6 +4876,13 @@
   - name: HRANGE_TURN
     val: 0x2
   loc: src/sprites_AI/hornoad.c:15
+- name: InternalMonologueOamType_
+  vals:
+  - name: INTERNAL_MONOLOGUE_OAM_TYPE_NONE
+    val: 0x0
+  - name: INTERNAL_MONOLOGUE_OAM_TYPE_CURSOR
+    val: 0x1
+  loc: include/cutscenes/monologue.h:17
 - name: IntroArrivingAtBslOamType_
   vals:
   - name: INTRO_ARRIVING_AT_BSL_OAM_TYPE_SHIP
@@ -4891,6 +5173,63 @@
   - name: LT_END
     val: 0x1A
   loc: include/location_text.h:6
+- name: LocationTextId
+  vals:
+  - name: LT_MAIN_DECK
+    val: 0x0
+  - name: LT_SECTOR_1
+    val: 0x1
+  - name: LT_SECTOR_2
+    val: 0x2
+  - name: LT_SECTOR_3
+    val: 0x3
+  - name: LT_SECTOR_4
+    val: 0x4
+  - name: LT_SECTOR_5
+    val: 0x5
+  - name: LT_SECTOR_6
+    val: 0x6
+  - name: LT_REACTOR_SILO
+    val: 0x7
+  - name: LT_RESTRICTED_ZONE
+    val: 0x8
+  - name: LT_OPERATIONS_DECK
+    val: 0x9
+  - name: LT_HABITATION_DECK
+    val: 0xA
+  - name: LT_DOCKING_BAYS
+    val: 0xB
+  - name: LT_NAVIGATION_ROOM
+    val: 0xC
+  - name: LT_DATA_ROOM
+    val: 0xD
+  - name: LT_SECURITY_ROOM
+    val: 0xE
+  - name: LT_RECHARGE_ROOM
+    val: 0xF
+  - name: LT_SAVE_ROOM
+    val: 0x10
+  - name: LT_OPERATIONS_ROOM
+    val: 0x11
+  - name: LT_QUARANTINE_BAY
+    val: 0x12
+  - name: LT_SUB_ZERO_CONTAINMENT
+    val: 0x13
+  - name: LT_CENTRAL_REACTOR_CORE
+    val: 0x14
+  - name: LT_AUXILIARY_POWER_STATION
+    val: 0x15
+  - name: LT_RESTRICTED_LABORATORY
+    val: 0x16
+  - name: LT_PUMP_CONTROL_UNIT
+    val: 0x17
+  - name: LT_MAIN_BOILER
+    val: 0x18
+  - name: LT_MAIN_BOILER_CONTROL_ROOM
+    val: 0x19
+  - name: LT_COUNT
+    val: 0x1A
+  loc: include/constants/text.h:398
 - name: LockScreenType
   vals:
   - name: LOCK_SCREEN_TYPE_NONE
@@ -4920,7 +5259,7 @@
     val: 0x7
   - name: MAP_SCREEN_TANK_TIME_COUNT
     val: 0x8
-  loc: include/constants/menus/pause_debug.h:45
+  loc: include/constants/menus/pause_screen.h:223
 - name: MeltdownState
   vals:
   - name: MELTDOWN_NONE
@@ -4929,7 +5268,108 @@
     val: 0x1
   - name: MELTDOWN_CAN_BE_STOPPED
     val: 0x2
-  loc: include/constants/event.h:433
+  loc: include/constants/event.h:368
+- name: MessageTextId
+  vals:
+  - name: MESSAGE_LEVEL_1_UNLOCKED
+    val: 0x0
+  - name: MESSAGE_LEVEL_2_UNLOCKED
+    val: 0x1
+  - name: MESSAGE_LEVEL_3_UNLOCKED
+    val: 0x2
+  - name: MESSAGE_LEVEL_4_UNLOCKED
+    val: 0x3
+  - name: MESSAGE_MISSILE_DATA_DOWNLOADED
+    val: 0x4
+  - name: MESSAGE_SUPER_MISSILE_DATA_DOWNLOADED
+    val: 0x5
+  - name: MESSAGE_BOMB_DATA_DOWNLOADED
+    val: 0x6
+  - name: MESSAGE_POWER_BOMB_DATA_DOWNLOADED
+    val: 0x7
+  - name: MESSAGE_ICE_MISSILES_DOWNLOADED
+    val: 0x8
+  - name: MESSAGE_DIFFUSION_MISSILES_DOWNLOADED
+    val: 0x9
+  - name: MESSAGE_MORPH_BALL_RECOVERED
+    val: 0xA
+  - name: MESSAGE_HI_JUMP_RECOVERED
+    val: 0xB
+  - name: MESSAGE_SCREW_ATTACK_RECOVERED
+    val: 0xC
+  - name: MESSAGE_SPACE_JUMP_RECOVERED
+    val: 0xD
+  - name: MESSAGE_SPEED_BOOSTER_RECOVERED
+    val: 0xE
+  - name: MESSAGE_VARIA_SUIT_RECOVERED
+    val: 0xF
+  - name: MESSAGE_GRAVITY_SUIT_RECOVERED
+    val: 0x10
+  - name: MESSAGE_CHARGE_BEAM_RECOVERED
+    val: 0x11
+  - name: MESSAGE_WIDE_BEAM_RECOVERED
+    val: 0x12
+  - name: MESSAGE_WAVE_BEAM_RECOVERED
+    val: 0x13
+  - name: MESSAGE_PLASMA_BEAM_RECOVERED
+    val: 0x14
+  - name: MESSAGE_ICE_BEAM_RECOVERED
+    val: 0x15
+  - name: MESSAGE_ATMOSPHERIC_STABILIZER_4_LEFT
+    val: 0x16
+  - name: MESSAGE_ATMOSPHERIC_STABILIZER_3_LEFT
+    val: 0x17
+  - name: MESSAGE_ATMOSPHERIC_STABILIZER_2_LEFT
+    val: 0x18
+  - name: MESSAGE_ATMOSPHERIC_STABILIZER_1_LEFT
+    val: 0x19
+  - name: MESSAGE_ATMOSPHERIC_STABILIZER_ALL_ONLINE
+    val: 0x1A
+  - name: MESSAGE_WATER_LEVEL_LOWERED
+    val: 0x1B
+  - name: MESSAGE_COOLING_UNIT_OPERATIONAL
+    val: 0x1C
+  - name: MESSAGE_HABITATION_GATE_OPENING
+    val: 0x1D
+  - name: MESSAGE_AUXILIARY_POWER_ENGAGED
+    val: 0x1E
+  - name: MESSAGE_RESTRICTED_LAB_DETACHMENT
+    val: 0x1F
+  - name: MESSAGE_ORBIT_CHANGE_IMPLEMENTED
+    val: 0x20
+  - name: MESSAGE_SAVE_PROMPT
+    val: 0x21
+  - name: MESSAGE_SAVE_COMPLETE
+    val: 0x22
+  - name: MESSAGE_UPLINK_TO_ADAM
+    val: 0x23
+  - name: MESSAGE_WEAPON_RESUPPLY_COMPLETE
+    val: 0x24
+  - name: MESSAGE_ENERGY_RECHARGE_COMPLETE
+    val: 0x25
+  - name: MESSAGE_WEAPONS_AND_ENERGY_RESTORED
+    val: 0x26
+  - name: MESSAGE_ENERGY_TANK_ACQUIRED
+    val: 0x27
+  - name: MESSAGE_MISSILE_TANK_ACQUIRED
+    val: 0x28
+  - name: MESSAGE_POWER_BOMB_TANK_ACQUIRED
+    val: 0x29
+  - name: MESSAGE_ENEMY_LOCATION_ABNORMAL
+    val: 0x2A
+  - name: MESSAGE_OBJECTIVE_CLEAR
+    val: 0x2B
+  - name: MESSAGE_CONFIRM_OBJECTIVE
+    val: 0x2C
+  - name: MESSAGE_ENGAGE_SLEEP_MODE_1
+    val: 0x2D
+  - name: MESSAGE_ENGAGE_SLEEP_MODE_2
+    val: 0x2E
+  - name: MESSAGE_ENGAGE_SLEEP_MODE_3
+    val: 0x2F
+  - name: MESSAGE_COUNT
+    val: 0x30
+  loc: include/constants/text.h:429
 - name: MetroidPose
   vals:
   - name: METROID_POSE_FLOATING_NEAR_SA_X
@@ -5001,6 +5441,56 @@
   - name: MINIMAP_UPDATE_FLAG_COUNT
     val: 0x4
   loc: include/constants/minimap.h:17
+- name: MiscTextId
+  vals:
+  - name: MISC_TEXT_PRESS_START
+    val: 0x0
+  - name: MISC_TEXT_SELECT_LANGUAGE
+    val: 0x1
+  - name: MISC_TEXT_TRY_AGAIN
+    val: 0x2
+  - name: MISC_TEXT_YES_RETURN_TO_GAME
+    val: 0x3
+  - name: MISC_TEXT_NO_GO_TO_TITLE
+    val: 0x4
+  - name: MISC_TEXT_CLEAR_TIME
+    val: 0x5
+  - name: MISC_TEXT_ITEM_COLLECTION_RATE
+    val: 0x6
+  - name: MISC_TEXT_SEE_YOU_NEXT_MISSION
+    val: 0x7
+  - name: MISC_TEXT_OPERATION_COMPLETE
+    val: 0x8
+  - name: MISC_TEXT_ERASE_DATA_LINE_1
+    val: 0x9
+  - name: MISC_TEXT_ERASE_DATA_LINE_2
+    val: 0xA
+  - name: MISC_TEXT_ERASE_DATA_CONFIRM_LINE_1
+    val: 0xB
+  - name: MISC_TEXT_ERASE_DATA_CONFIRM_LINE_2
+    val: 0xC
+  - name: MISC_TEXT_CONTINUE_START_OVER
+    val: 0xD
+  - name: MISC_TEXT_COUNT
+    val: 0xE
+  loc: include/constants/menus/file_select.h:22
+- name: MissileBombFlags
+  vals:
+  - name: MBF_NONE
+    val: 0x0
+  - name: MBF_MISSILES
+    val: 0x1
+  - name: MBF_SUPER_MISSILES
+    val: 0x2
+  - name: MBF_ICE_MISSILES
+    val: 0x4
+  - name: MBF_DIFFUSION_MISSILES
+    val: 0x8
+  - name: MBF_BOMBS
+    val: 0x10
+  - name: MBF_POWER_BOMBS
+    val: 0x20
+  loc: include/constants/samus.h:277
 - name: MonochromeFading_
   vals:
   - name: MONOCHROME_FADING_NONE
@@ -5014,6 +5504,49 @@
   - name: MONOCHROME_FADING_ENDED
     val: 0xFF
   loc: include/constants/color_fading.h:42
+- name: MonologueTextId
+  vals:
+  - name: MONOLOGUE_INTRO_12
+    val: 0x0
+  - name: MONOLOGUE_ELEVATOR_1
+    val: 0x1
+  - name: MONOLOGUE_ELEVATOR_2
+    val: 0x2
+  - name: MONOLOGUE_ELEVATOR_3
+    val: 0x3
+  - name: MONOLOGUE_ELEVATOR_4
+    val: 0x4
+  - name: MONOLOGUE_ELEVATOR_5
+    val: 0x5
+  - name: MONOLOGUE_NAV_ROOM
+    val: 0x6
+  - name: MONOLOGUE_ENDING
+    val: 0x7
+  - name: MONOLOGUE_INTRO_1
+    val: 0x8
+  - name: MONOLOGUE_INTRO_2
+    val: 0x9
+  - name: MONOLOGUE_INTRO_3
+    val: 0xA
+  - name: MONOLOGUE_INTRO_4
+    val: 0xB
+  - name: MONOLOGUE_INTRO_5
+    val: 0xC
+  - name: MONOLOGUE_INTRO_6
+    val: 0xD
+  - name: MONOLOGUE_INTRO_7
+    val: 0xE
+  - name: MONOLOGUE_INTRO_8
+    val: 0xF
+  - name: MONOLOGUE_INTRO_9
+    val: 0x10
+  - name: MONOLOGUE_INTRO_10
+    val: 0x11
+  - name: MONOLOGUE_INTRO_11
+    val: 0x12
+  - name: MONOLOGUE_COUNT
+    val: 0x13
+  loc: include/constants/text.h:374
 - name: MultiSpriteDataElements
   vals:
   - name: MULTI_SPRITE_DATA_ELEMENT_OAM_INDEX
@@ -5025,6 +5558,439 @@
   - name: MULTI_SPRITE_DATA_ELEMENT_END
     val: 0x3
   loc: include/structs/sprite.h:14
+- name: NavConversation
+  vals:
+  - name: NAV_CONV_NONE
+    val: 0x0
+  - name: NAV_CONV_GO_TO_QUARANTINE_BAY
+    val: 0x1
+  - name: NAV_CONV_QUARANTINE_BAY_IS_AHEAD
+    val: 0x2
+  - name: NAV_CONV_3
+    val: 0x3
+  - name: NAV_CONV_UNLOCKED_LEVEL_0_HATCHES
+    val: 0x4
+  - name: NAV_CONV_GO_TO_MISSILES_DATA_ROOM
+    val: 0x5
+  - name: NAV_CONV_MISSILES_DATA_ROOM_JUST_AHEAD
+    val: 0x6
+  - name: NAV_CONV_7
+    val: 0x7
+  - name: NAV_CONV_FIND_WAY_TO_ARACHNUS
+    val: 0x8
+  - name: NAV_CONV_9
+    val: 0x9
+  - name: NAV_CONV_GO_TO_SRX1
+    val: 0xA
+  - name: NAV_CONV_CLEAR_ATMOSPHERIC_STABILIZERS
+    val: 0xB
+  - name: NAV_CONV_STILL_ONE_ATMOSPHERIC_STABILIZER_LEFT
+    val: 0xC
+  - name: NAV_CONV_GO_TO_TRO1
+    val: 0xD
+  - name: NAV_CONV_FIND_SECURITY_ROOM_AND_DOWNLOAD_BOMBS
+    val: 0xE
+  - name: NAV_CONV_LEVEL_1_UNLOCKED_GO_DOWNLOAD_BOMBS
+    val: 0xF
+  - name: NAV_CONV_16
+    val: 0x10
+  - name: NAV_CONV_GO_TO_AQA1
+    val: 0x11
+  - name: NAV_CONV_GO_DEFEAT_SERRIS
+    val: 0x12
+  - name: NAV_CONV_19
+    val: 0x13
+  - name: NAV_CONV_EMPTY
+    val: 0x14
+  - name: NAV_CONV_GO_TO_PYR1
+    val: 0x15
+  - name: NAV_CONV_FIND_SECURITY_ROOM_AND_DOWNLOAD_SUPER_MISSILES
+    val: 0x16
+  - name: NAV_CONV_LEVEL_2_UNLOCKED_GO_DOWNLOAD_SUPER_MISSILES
+    val: 0x17
+  - name: NAV_CONV_24
+    val: 0x18
+  - name: NAV_CONV_GO_TO_NOC1
+    val: 0x19
+  - name: NAV_CONV_FEDERATION_MONITOR_SAMUS
+    val: 0x1A
+  - name: NAV_CONV_GO_TO_NOC1_AFTER_FEDERATION
+    val: 0x1B
+  - name: NAV_CONV_GO_DOWNLOAD_VARIA_SUIT
+    val: 0x1C
+  - name: NAV_CONV_29
+    val: 0x1D
+  - name: NAV_CONV_GO_TO_ARC1
+    val: 0x1E
+  - name: NAV_CONV_FIND_SECURITY_ROOM_AND_DOWNLOAD_ICE_MISSILES
+    val: 0x1F
+  - name: NAV_CONV_LEVEL_3_UNLOCKED_GO_DOWNLOAD_ICE_MISSILES
+    val: 0x20
+  - name: NAV_CONV_33
+    val: 0x21
+  - name: NAV_CONV_GO_TO_THE_MAIN_BOILER
+    val: 0x22
+  - name: NAV_CONV_35
+    val: 0x23
+  - name: NAV_CONV_GO_TO_THE_HABITATION_DECK
+    val: 0x24
+  - name: NAV_CONV_37
+    val: 0x25
+  - name: NAV_CONV_GO_TO_ARC2
+    val: 0x26
+  - name: NAV_CONV_GO_DOWNLOAD_POWER_BOMBS
+    val: 0x27
+  - name: NAV_CONV_40
+    val: 0x28
+  - name: NAV_CONV_RETURN_TO_YOUR_SHIP
+    val: 0x29
+  - name: NAV_CONV_REACTIVATE_THE_AUXILIARY_POWER_SYSTEM
+    val: 0x2A
+  - name: NAV_CONV_43
+    val: 0x2B
+  - name: NAV_CONV_FIND_SOURCE_OF_VEGETATION
+    val: 0x2C
+  - name: NAV_CONV_GO_TO_ARC3
+    val: 0x2D
+  - name: NAV_CONV_DEFEAT_NIGHTMARE
+    val: 0x2E
+  - name: NAV_CONV_47
+    val: 0x2F
+  - name: NAV_CONV_SECRET_MESSAGE
+    val: 0x30
+  - name: NAV_CONV_GO_TO_NOC2
+    val: 0x31
+  - name: NAV_CONV_DEFEAT_BOX_2
+    val: 0x32
+  - name: NAV_CONV_METROID_BREEDING_PROGRAM
+    val: 0x33
+  - name: NAV_CONV_FEDERATION_ON_THEIR_WAY
+    val: 0x34
+  - name: NAV_CONV_GO_TO_OPERATIONS_ROOM
+    val: 0x35
+  - name: NAV_CONV_GO_TO_OPERATIONS_ROOM_2
+    val: 0x36
+  - name: NAV_CONV_55
+    val: 0x37
+  - name: NAV_CONV_GET_OUT_BEFORE_IMPACT_UNUSED
+    val: 0x38
+  - name: NAV_CONV_THEY_LENT_ME_A_HAND
+    val: 0x39
+  - name: NAV_CONV_END
+    val: 0x3A
+  - name: NAV_CONV_FEDERATION_CUTSCENE_START
+    val: 0xFE
+  loc: include/constants/navigation.h:9
+- name: NavConversationMode
+  vals:
+  - name: CONV_MODE_NORMAL
+    val: 0x0
+  - name: CONV_MODE_TEXT_END
+    val: 0x1
+  - name: CONV_MODE_OBJECTIVE
+    val: 0x2
+  - name: CONV_MODE_OBJECTIVE_PROMPT
+    val: 0x3
+  - name: CONV_MODE_REPEAT_CONV
+    val: 0x4
+  - name: CONV_MODE_REPEAT_PROMPT
+    val: 0x5
+  - name: CONV_MODE_FORCE_END
+    val: 0x6
+  loc: include/constants/navigation.h:87
+- name: NavConversationStatus
+  vals:
+  - name: CONV_STATUS_SPEAKER_ADAM
+    val: 0x1
+  - name: CONV_STATUS_SPEAKER_SAMUS
+    val: 0x2
+  - name: CONV_STATUS_SPEAKER_FEDERATION
+    val: 0x4
+  - name: CONV_STATUS_BOTTOM_TEXT_BOX_OPEN
+    val: 0x8
+  - name: CONV_STATUS_TOP_TEXT_BOX_OPEN
+    val: 0x10
+  - name: CONV_STATUS_POP_UP_OPEN
+    val: 0x40
+  - name: CONV_STATUS_POP_UP_ACTIVE
+    val: 0x80
+  - name: CONV_STATUS_UNK_100
+    val: 0x100
+  - name: CONV_STATUS_TARGET_SCROLL_PENDING
+    val: 0x200
+  - name: CONV_STATUS_REVEALING_TARGET
+    val: 0x400
+  loc: include/constants/navigation.h:74
+- name: NavConversationTextId
+  vals:
+  - name: NCT_0
+    val: 0x0
+  - name: NCT_1
+    val: 0x1
+  - name: NCT_2
+    val: 0x2
+  - name: NCT_3
+    val: 0x3
+  - name: NCT_4
+    val: 0x4
+  - name: NCT_5
+    val: 0x5
+  - name: NCT_6
+    val: 0x6
+  - name: NCT_7
+    val: 0x7
+  - name: NCT_8
+    val: 0x8
+  - name: NCT_9
+    val: 0x9
+  - name: NCT_10
+    val: 0xA
+  - name: NCT_11
+    val: 0xB
+  - name: NCT_12
+    val: 0xC
+  - name: NCT_13
+    val: 0xD
+  - name: NCT_14
+    val: 0xE
+  - name: NCT_15
+    val: 0xF
+  - name: NCT_16
+    val: 0x10
+  - name: NCT_17
+    val: 0x11
+  - name: NCT_18
+    val: 0x12
+  - name: NCT_19
+    val: 0x13
+  - name: NCT_20
+    val: 0x14
+  - name: NCT_21
+    val: 0x15
+  - name: NCT_22
+    val: 0x16
+  - name: NCT_23
+    val: 0x17
+  - name: NCT_24
+    val: 0x18
+  - name: NCT_25
+    val: 0x19
+  - name: NCT_26
+    val: 0x1A
+  - name: NCT_27
+    val: 0x1B
+  - name: NCT_28
+    val: 0x1C
+  - name: NCT_29
+    val: 0x1D
+  - name: NCT_30
+    val: 0x1E
+  - name: NCT_31
+    val: 0x1F
+  - name: NCT_32
+    val: 0x20
+  - name: NCT_33
+    val: 0x21
+  - name: NCT_34
+    val: 0x22
+  - name: NCT_35
+    val: 0x23
+  - name: NCT_36
+    val: 0x24
+  - name: NCT_37
+    val: 0x25
+  - name: NCT_38
+    val: 0x26
+  - name: NCT_39
+    val: 0x27
+  - name: NCT_40
+    val: 0x28
+  - name: NCT_41
+    val: 0x29
+  - name: NCT_42
+    val: 0x2A
+  - name: NCT_43
+    val: 0x2B
+  - name: NCT_44
+    val: 0x2C
+  - name: NCT_45
+    val: 0x2D
+  - name: NCT_46
+    val: 0x2E
+  - name: NCT_47
+    val: 0x2F
+  - name: NCT_48
+    val: 0x30
+  - name: NCT_49
+    val: 0x31
+  - name: NCT_50
+    val: 0x32
+  - name: NCT_51
+    val: 0x33
+  - name: NCT_52
+    val: 0x34
+  - name: NCT_53
+    val: 0x35
+  - name: NCT_54
+    val: 0x36
+  - name: NCT_55
+    val: 0x37
+  - name: NCT_56
+    val: 0x38
+  - name: NCT_57
+    val: 0x39
+  - name: NCT_58
+    val: 0x3A
+  - name: NCT_59
+    val: 0x3B
+  - name: NCT_60
+    val: 0x3C
+  - name: NCT_61
+    val: 0x3D
+  - name: NCT_62
+    val: 0x3E
+  - name: NCT_63
+    val: 0x3F
+  - name: NCT_64
+    val: 0x40
+  - name: NCT_65
+    val: 0x41
+  - name: NCT_66
+    val: 0x42
+  - name: NCT_67
+    val: 0x43
+  - name: NCT_68
+    val: 0x44
+  - name: NCT_69
+    val: 0x45
+  - name: NCT_70
+    val: 0x46
+  - name: NCT_71
+    val: 0x47
+  - name: NCT_72
+    val: 0x48
+  - name: NCT_73
+    val: 0x49
+  - name: NCT_74
+    val: 0x4A
+  - name: NCT_75
+    val: 0x4B
+  - name: NCT_76
+    val: 0x4C
+  - name: NCT_77
+    val: 0x4D
+  - name: NCT_78
+    val: 0x4E
+  - name: NCT_79
+    val: 0x4F
+  - name: NCT_80
+    val: 0x50
+  - name: NCT_81
+    val: 0x51
+  - name: NCT_82
+    val: 0x52
+  - name: NCT_83
+    val: 0x53
+  - name: NCT_84
+    val: 0x54
+  - name: NCT_85
+    val: 0x55
+  - name: NCT_86
+    val: 0x56
+  - name: NCT_87
+    val: 0x57
+  - name: NCT_88
+    val: 0x58
+  - name: NCT_89
+    val: 0x59
+  - name: NCT_90
+    val: 0x5A
+  - name: NCT_91
+    val: 0x5B
+  - name: NCT_92
+    val: 0x5C
+  - name: NCT_93
+    val: 0x5D
+  - name: NCT_94
+    val: 0x5E
+  - name: NCT_95
+    val: 0x5F
+  - name: NCT_96
+    val: 0x60
+  - name: NCT_97
+    val: 0x61
+  - name: NCT_98
+    val: 0x62
+  - name: NCT_99
+    val: 0x63
+  - name: NCT_100
+    val: 0x64
+  - name: NCT_101
+    val: 0x65
+  - name: NCT_102
+    val: 0x66
+  - name: NCT_103
+    val: 0x67
+  - name: NCT_104
+    val: 0x68
+  - name: NCT_105
+    val: 0x69
+  - name: NCT_106
+    val: 0x6A
+  - name: NCT_107
+    val: 0x6B
+  - name: NCT_108
+    val: 0x6C
+  - name: NCT_109
+    val: 0x6D
+  - name: NCT_110
+    val: 0x6E
+  - name: NCT_111
+    val: 0x6F
+  - name: NCT_112
+    val: 0x70
+  - name: NCT_113
+    val: 0x71
+  - name: NCT_COUNT
+    val: 0x72
+  loc: include/constants/text.h:139
+- name: NavConversationWithPopUps
+  vals:
+  - name: NAV_POP_UP_CONV_UNLOCKED_LEVEL_0_HATCHES
+    val: 0x0
+  - name: NAV_POP_UP_CONV_GO_DOWNLOAD_VARIA_SUIT
+    val: 0x1
+  - name: NAV_POP_UP_CONV_REACTIVATE_AUXILIARY_POWER_SYSTEM
+    val: 0x2
+  - name: NAV_POP_UP_CONV_COUNT
+    val: 0x3
+  loc: include/constants/navigation.h:124
+- name: NavPopUpId
+  vals:
+  - name: NAV_POP_UP_NONE
+    val: 0x0
+  - name: NAV_POP_UP_GERON
+    val: 0x1
+  - name: NAV_POP_UP_YELLOW_X_PARASITE
+    val: 0x2
+  - name: NAV_POP_UP_ANIMALS
+    val: 0x3
+  - name: NAV_POP_UP_BLUE_X_PARASITE
+    val: 0x4
+  - name: NAV_POP_UP_COUNT
+    val: 0x5
+  loc: include/constants/navigation.h:132
+- name: NavPortrait
+  vals:
+  - name: NAV_PORTRAIT_NONE
+    val: 0x0
+  - name: NAV_PORTRAIT_ADAM
+    val: 0x1
+  - name: NAV_PORTRAIT_SAMUS
+    val: 0x2
+  - name: NAV_PORTRAIT_FEDERATION
+    val: 0x3
+  loc: include/constants/navigation.h:110
 - name: NavSpeaker
   vals:
   - name: NAV_SPEAKER_ADAM
@@ -5033,7 +5999,38 @@
     val: 0x1
   - name: NAV_SPEAKER_FEDERATION
     val: 0x2
-  loc: include/constants/navigation.h:11
+  loc: include/constants/navigation.h:104
+- name: NavTargetLocation
+  vals:
+  - name: NAV_TARGET_LOC_NONE
+    val: 0x0
+  - name: NAV_TARGET_LOC_OPERATIONS_DECK
+    val: 0x1
+  - name: NAV_TARGET_LOC_DOCKING_BAYS
+    val: 0x2
+  - name: NAV_TARGET_LOC_HABITATION_DECK
+    val: 0x3
+  - name: NAV_TARGET_LOC_MAIN_DECK
+    val: 0x4
+  - name: NAV_TARGET_LOC_REACTOR_SILO
+    val: 0x5
+  - name: NAV_TARGET_LOC_RESTRICTED_LAB
+    val: 0x6
+  - name: NAV_TARGET_LOC_SECTOR_1
+    val: 0x7
+  - name: NAV_TARGET_LOC_SECTOR_2
+    val: 0x8
+  - name: NAV_TARGET_LOC_SECTOR_3
+    val: 0x9
+  - name: NAV_TARGET_LOC_SECTOR_4
+    val: 0xA
+  - name: NAV_TARGET_LOC_SECTOR_5
+    val: 0xB
+  - name: NAV_TARGET_LOC_SECTOR_6
+    val: 0xC
+  - name: NAV_TARGET_LOC_COUNT
+    val: 0xD
+  loc: include/constants/navigation.h:142
 - name: NavTextBox
   vals:
   - name: NAV_TEXT_BOX_BOTTOM
@@ -5042,7 +6039,7 @@
     val: 0x1
   - name: NAV_TEXT_BOX_COUNT
     val: 0x2
-  loc: include/constants/navigation.h:4
+  loc: include/constants/navigation.h:97
 - name: NavigationConversation
   vals:
   - name: NAV_CONVO_NONE
@@ -5418,7 +6415,14 @@
     val: 0x6
   - name: OBJ_PAL_ROW_FROZEN_SPRITE
     val: 0x7
-  loc: include/globals.h:43
+  loc: include/globals.h:61
+- name: ObjectivePromptSelection
+  vals:
+  - name: OBJECTIVE_PROMPT_NO
+    val: 0x0
+  - name: OBJECTIVE_PROMPT_YES
+    val: 0x1
+  loc: include/constants/navigation.h:160
 - name: OmegaMetroidIdleAnim
   vals:
   - name: OMEGA_METROID_IDLE_MOUTH_MOVING_FAST
@@ -5890,7 +6894,7 @@
     val: 0x11
   - name: PAUSE_DEBUG_SECTION_QUICK_SAVE
     val: 0x12
-  - name: PAUSE_DEBUG_SECTION_END
+  - name: PAUSE_DEBUG_SECTION_COUNT
     val: 0x13
   - name: PAUSE_DEBUG_SECTION_ALL
     val: 0xFF
@@ -6179,7 +7183,7 @@
     val: 0x8B
   - name: PAUSE_OAM_ID_COUNT
     val: 0x8C
-  loc: include/constants/menus/pause_screen.h:58
+  loc: include/constants/menus/pause_screen.h:69
 - name: PauseOamIndex
   vals:
   - name: PAUSE_OAM_IDX_PAUSE_DEBUG_CURSOR
@@ -6272,7 +7276,7 @@
     val: 0x27
   - name: PAUSE_OAM_IDX_COUNT
     val: 0x28
-  loc: include/constants/menus/pause_screen.h:6
+  loc: include/constants/menus/pause_screen.h:17
 - name: PauseOamInfo
   vals:
   - name: PAUSE_OAM_INDEX
@@ -6290,7 +7294,243 @@
   vals:
   - name: PAUSE_SCREEN_NONE
     val: 0x0
-  loc: include/globals.h:256
+  loc: include/globals.h:275
+- name: PauseScreenTextId
+  vals:
+  - name: PST_0
+    val: 0x0
+  - name: PST_1
+    val: 0x1
+  - name: PST_2
+    val: 0x2
+  - name: PST_3
+    val: 0x3
+  - name: PST_4
+    val: 0x4
+  - name: PST_5
+    val: 0x5
+  - name: PST_6
+    val: 0x6
+  - name: PST_7
+    val: 0x7
+  - name: PST_8
+    val: 0x8
+  - name: PST_9
+    val: 0x9
+  - name: PST_10
+    val: 0xA
+  - name: PST_11
+    val: 0xB
+  - name: PST_12
+    val: 0xC
+  - name: PST_13
+    val: 0xD
+  - name: PST_14
+    val: 0xE
+  - name: PST_15
+    val: 0xF
+  - name: PST_16
+    val: 0x10
+  - name: PST_17
+    val: 0x11
+  - name: PST_18
+    val: 0x12
+  - name: PST_19
+    val: 0x13
+  - name: PST_20
+    val: 0x14
+  - name: PST_21
+    val: 0x15
+  - name: PST_22
+    val: 0x16
+  - name: PST_23
+    val: 0x17
+  - name: PST_24
+    val: 0x18
+  - name: PST_25
+    val: 0x19
+  - name: PST_26
+    val: 0x1A
+  - name: PST_27
+    val: 0x1B
+  - name: PST_28
+    val: 0x1C
+  - name: PST_29
+    val: 0x1D
+  - name: PST_30
+    val: 0x1E
+  - name: PST_31
+    val: 0x1F
+  - name: PST_32
+    val: 0x20
+  - name: PST_33
+    val: 0x21
+  - name: PST_34
+    val: 0x22
+  - name: PST_35
+    val: 0x23
+  - name: PST_36
+    val: 0x24
+  - name: PST_37
+    val: 0x25
+  - name: PST_38
+    val: 0x26
+  - name: PST_39
+    val: 0x27
+  - name: PST_40
+    val: 0x28
+  - name: PST_41
+    val: 0x29
+  - name: PST_42
+    val: 0x2A
+  - name: PST_43
+    val: 0x2B
+  - name: PST_44
+    val: 0x2C
+  - name: PST_45
+    val: 0x2D
+  - name: PST_46
+    val: 0x2E
+  - name: PST_47
+    val: 0x2F
+  - name: PST_48
+    val: 0x30
+  - name: PST_49
+    val: 0x31
+  - name: PST_50
+    val: 0x32
+  - name: PST_51
+    val: 0x33
+  - name: PST_52
+    val: 0x34
+  - name: PST_53
+    val: 0x35
+  - name: PST_54
+    val: 0x36
+  - name: PST_55
+    val: 0x37
+  - name: PST_56
+    val: 0x38
+  - name: PST_57
+    val: 0x39
+  - name: PST_58
+    val: 0x3A
+  - name: PST_59
+    val: 0x3B
+  - name: PST_60
+    val: 0x3C
+  - name: PST_61
+    val: 0x3D
+  - name: PST_62
+    val: 0x3E
+  - name: PST_63
+    val: 0x3F
+  - name: PST_64
+    val: 0x40
+  - name: PST_65
+    val: 0x41
+  - name: PST_66
+    val: 0x42
+  - name: PST_67
+    val: 0x43
+  - name: PST_68
+    val: 0x44
+  - name: PST_69
+    val: 0x45
+  - name: PST_70
+    val: 0x46
+  - name: PST_71
+    val: 0x47
+  - name: PST_72
+    val: 0x48
+  - name: PST_73
+    val: 0x49
+  - name: PST_74
+    val: 0x4A
+  - name: PST_75
+    val: 0x4B
+  - name: PST_76
+    val: 0x4C
+  - name: PST_77
+    val: 0x4D
+  - name: PST_78
+    val: 0x4E
+  - name: PST_79
+    val: 0x4F
+  - name: PST_80
+    val: 0x50
+  - name: PST_81
+    val: 0x51
+  - name: PST_82
+    val: 0x52
+  - name: PST_83
+    val: 0x53
+  - name: PST_84
+    val: 0x54
+  - name: PST_85
+    val: 0x55
+  - name: PST_86
+    val: 0x56
+  - name: PST_87
+    val: 0x57
+  - name: PST_88
+    val: 0x58
+  - name: PST_89
+    val: 0x59
+  - name: PST_90
+    val: 0x5A
+  - name: PST_91
+    val: 0x5B
+  - name: PST_92
+    val: 0x5C
+  - name: PST_93
+    val: 0x5D
+  - name: PST_94
+    val: 0x5E
+  - name: PST_95
+    val: 0x5F
+  - name: PST_96
+    val: 0x60
+  - name: PST_97
+    val: 0x61
+  - name: PST_98
+    val: 0x62
+  - name: PST_99
+    val: 0x63
+  - name: PST_100
+    val: 0x64
+  - name: PST_101
+    val: 0x65
+  - name: PST_102
+    val: 0x66
+  - name: PST_103
+    val: 0x67
+  - name: PST_104
+    val: 0x68
+  - name: PST_105
+    val: 0x69
+  - name: PST_106
+    val: 0x6A
+  - name: PST_107
+    val: 0x6B
+  - name: PST_108
+    val: 0x6C
+  - name: PST_109
+    val: 0x6D
+  - name: PST_110
+    val: 0x6E
+  - name: PST_COUNT
+    val: 0x6F
+  loc: include/constants/text.h:258
+- name: PauseScreenType
+  vals:
+  - name: PAUSE_SCREEN_TYPE_NORMAL
+    val: 0x0
+  - name: PAUSE_SCREEN_TYPE_NAV_ROOM
+    val: 0x1
+  - name: PAUSE_SCREEN_TYPE_NAV_SHIP
+    val: 0x2
+  loc: include/constants/menus/pause_screen.h:11
 - name: PowampPose
   vals:
   - name: POWAMP_POSE_EXTENDING_INIT
@@ -6329,7 +7569,7 @@
     val: 0x1
   - name: POWER_OUTAGE_AFTER
     val: 0x2
-  loc: include/constants/event.h:427
+  loc: include/constants/event.h:362
 - name: PrimarySpriteId
   vals:
   - name: PSPRITE_TARGET_CIRCLES
@@ -6855,6 +8095,49 @@
   - name: PROJ_TYPE_END
     val: 0x13
   loc: include/constants/projectile.h:30
+- name: RestrictedLabDetachingOamType_
+  vals:
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_NONE
+    val: 0x0
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_BSL_SIDE_1
+    val: 0x1
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_BSL_SIDE_2
+    val: 0x2
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_LAB_DETACHING
+    val: 0x3
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_SCROLLER
+    val: 0x4
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_DEBRIS_1_UNUSED
+    val: 0x5
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_DEBRIS_2_UNUSED
+    val: 0x6
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_BSL_FAR_UNUSED
+    val: 0x7
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_LAB_FALLING_BELOW_UNUSED
+    val: 0x8
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_BSL_BELOW_UNUSED
+    val: 0x9
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_UNK_1_UNUSED
+    val: 0xA
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_BSL_LIGHT_UNUSED
+    val: 0xB
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_LAB_FALLING_ABOVE
+    val: 0xC
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_FLAMES_UNUSED
+    val: 0xD
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_UNK_2_UNUSED
+    val: 0xE
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_UNK_3_UNUSED
+    val: 0xF
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_EXPLOSION_PARTICLE
+    val: 0x10
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_SMOKE_PARTICLE
+    val: 0x11
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_UNK_4_UNUSED
+    val: 0x12
+  - name: RESTRICTED_LAB_DETACHING_OAM_TYPE_BSL_ABOVE
+    val: 0x1E
+  loc: include/cutscenes/restricted_lab_detaching.h:17
 - name: RidleyOam
   vals:
   - name: RIDLEY_OAM_PART_BODY_IDLE
@@ -7329,6 +8612,21 @@
   - name: SCDF_COUNT
     val: 0x5
   loc: include/constants/samus.h:210
+- name: SamusCollisionDetection
+  vals:
+  - name: SCD_NONE
+    val: 0x0
+  - name: SCD_TOP_LEFT_MOST
+    val: 0x1
+  - name: SCD_TOP_LEFT_MIDDLE
+    val: 0x2
+  - name: SCD_TOP_RIGHT_MIDDLE
+    val: 0x4
+  - name: SCD_TOP_RIGHT_MOST
+    val: 0x8
+  - name: SCD_SLOPE
+    val: 0x10
+  loc: include/constants/samus.h:295
 - name: SamusCollisionType
   vals:
   - name: SCT_STANDING
@@ -7367,7 +8665,7 @@
     val: 0x0
   - name: SAMUS_EATER_SPORE_PART_MOVING
     val: 0x1
-  loc: include/sprites_AI/nettori.h:18
+  loc: include/sprites_ai/nettori.h:18
 - name: SamusHitbox
   vals:
   - name: SAMUS_HITBOX_LEFT
@@ -7924,7 +9222,7 @@
     val: 0x78
   - name: SSPRITE_GUNSHIP_END_BEAM
     val: 0x79
-  - name: SSPRITE_7A
+  - name: SSPRITE_GUNSHIP_END_BOTTOM
     val: 0x7A
   - name: SSPRITE_RIDLEY_PART
     val: 0x7B
@@ -8527,7 +9825,7 @@
     val: 0xFB
   - name: SOUND_FC
     val: 0xFC
-  - name: SOUND_FD
+  - name: SOUND_GUNSHIP_BEAM
     val: 0xFD
   - name: SOUND_FE
     val: 0xFE
@@ -9878,7 +11176,7 @@
     val: 0x1
   - name: SEVENT_UPDATE_ENTERING_ROOM
     val: 0x2
-  loc: src/sound_event.c:19
+  loc: src/sound_event.c:20
 - name: SoundModeFrequency
   vals:
   - name: SOUND_MODE_FREQ_NONE
@@ -10071,7 +11369,9 @@
     val: 0x9
   - name: STATUS_SECTION_POWER_BOMBS_MAX
     val: 0xA
-  loc: include/constants/status_screen.h:4
+  - name: STATUS_SECTION_COUNT
+    val: 0xB
+  loc: include/constants/menus/status_screen.h:4
 - name: SubBombChainRequest_
   vals:
   - name: SUB_BOMB_CHAIN_REQUEST_HORIZONTAL_GOING_UP
@@ -10101,7 +11401,7 @@
     val: 0x6
   - name: SUB_GAME_MODE_COUNT
     val: 0x7
-  loc: include/globals.h:261
+  loc: include/globals.h:280
 - name: SuitDamageReduction
   vals:
   - name: SDR_POWER_SUIT
@@ -10128,6 +11428,27 @@
   - name: SDRT_CAN_CREATE_DEBRIS
     val: 0x10
   loc: include/constants/sprite.h:444
+- name: SuitMiscFlags
+  vals:
+  - name: SMF_NONE
+    val: 0x0
+  - name: SMF_HIGH_JUMP
+    val: 0x1
+  - name: SMF_SPEED_BOOSTER
+    val: 0x2
+  - name: SMF_SPACE_JUMP
+    val: 0x4
+  - name: SMF_SCREW_ATTACK
+    val: 0x8
+  - name: SMF_VARIA_SUIT
+    val: 0x10
+  - name: SMF_GRAVITY_SUIT
+    val: 0x20
+  - name: SMF_MORPH_BALL
+    val: 0x40
+  - name: SMF_SA_X_SUIT
+    val: 0x80
+  loc: include/constants/samus.h:256
 - name: TankNumberType
   vals:
   - name: TANK_NUM_ENERGY
@@ -10138,7 +11459,7 @@
     val: 0x2
   - name: TANK_NUM_COUNT
     val: 0x3
-  loc: include/constants/event.h:446
+  loc: include/constants/event.h:381
 - name: TankType
   vals:
   - name: TANK_ENERGY
@@ -10161,6 +11482,30 @@
   - name: TANK_TYPE_POWER_BOMB
     val: 0x3
   loc: include/constants/block.h:25
+- name: TargetTextDirection
+  vals:
+  - name: TARGET_DIR_ABOVE
+    val: 0x0
+  - name: TARGET_DIR_BELOW
+    val: 0x1
+  - name: TARGET_DIR_LEFT
+    val: 0x2
+  - name: TARGET_DIR_RIGHT
+    val: 0x3
+  - name: TARGET_DIR_COUNT
+    val: 0x4
+  loc: include/constants/menus/pause_screen.h:214
+- name: TextState
+  vals:
+  - name: TEXT_STATE_DRAW_CHAR
+    val: 0x0
+  - name: TEXT_STATE_END_FRAME
+    val: 0x1
+  - name: TEXT_STATE_AWAIT_INPUT
+    val: 0x2
+  - name: TEXT_STATE_CONTINUE
+    val: 0x3
+  loc: include/constants/navigation.h:117
 - name: TimerEvent
   vals:
   - name: ESCAPE_NONE
@@ -10171,7 +11516,7 @@
     val: 0x2
   - name: ESCAPE_ORBIT_CHANGE
     val: 0x3
-  loc: include/constants/event.h:439
+  loc: include/constants/event.h:374
 - name: TitleScreenSection
   vals:
   - name: TITLE_SCREEN_SECTION_NONE
@@ -10189,6 +11534,15 @@
   - name: TITLE_SCREEN_SECTION_END
     val: 0x6
   loc: include/constants/menus/title_screen.h:6
+- name: WeaponHighlight
+  vals:
+  - name: WH_NONE
+    val: 0x0
+  - name: WH_MISSILES
+    val: 0x1
+  - name: WH_POWER_BOMB
+    val: 0x10
+  loc: include/constants/samus.h:289
 - name: XParasiteFlyingStage
   vals:
   - name: X_PARASITE_FLYING_STAGE_FREE_FLOATING

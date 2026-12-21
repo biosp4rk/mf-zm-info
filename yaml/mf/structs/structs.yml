@@ -137,7 +137,7 @@
   - name: doorTransition
     type: struct RawCoordsX
     offset: 0x10
-  loc: include/globals.h:154
+  loc: include/globals.h:172
 - name: BackgroundsData
   size: 0x20
   vars:
@@ -335,6 +335,47 @@
     type: u8
     offset: 0x3
   loc: include/structs/block.h:15
+- name: BslDiagram
+  size: 0x10
+  vars:
+  - name: state
+    type: u8
+    offset: 0x0
+  - name: rotating
+    type: boolu8
+    offset: 0x1
+  - name: rotationTimer
+    type: u8
+    offset: 0x2
+  - name: unk_3
+    type: u8
+    offset: 0x3
+  - name: angleIndex
+    type: s8
+    offset: 0x4
+  - name: targetAngle
+    type: s8
+    offset: 0x5
+  - name: rotationDirection
+    type: s8
+    offset: 0x6
+  - name: paletteRow
+    type: u8
+    offset: 0x7
+  - name: paletteTimer
+    type: u8
+    offset: 0x8
+  - name: targetLocation
+    type: u8
+    offset: 0x9
+  - name: targetMarkerState
+    type: u8
+    offset: 0xA
+  - name: unk_b
+    type: u8
+    count: 0x5
+    offset: 0xB
+  loc: include/structs/menus/pause_screen.h:43
 - name: ButtonAssignments
   size: 0x8
   vars:
@@ -350,7 +391,7 @@
   - name: pause
     type: u16
     offset: 0x6
-  loc: include/globals.h:218
+  loc: include/globals.h:237
 - name: Camera
   size: 0x10
   vars:
@@ -537,74 +578,26 @@
   - name: unk_A
     type: u16
     offset: 0xA
-  - name: unk_C
+  - name: textTileX
     type: u16
     offset: 0xC
-  - name: unk_E
+  - name: textTileY
     type: u16
     offset: 0xE
-  - name: unk_10
+  - name: textTileStartX
     type: u16
     offset: 0x10
-  - name: unk_12
+  - name: textTileStartY
     type: u16
     offset: 0x12
-  - name: unk_14
-    type: u8
+  - name: charPalOffsets1
+    type: s8
     count: 0xFC
     offset: 0x14
-  - name: paletteTransferFlag
-    type: boolu8
+  - name: charPalOffsets2
+    type: u8
+    count: 0xFC
     offset: 0x110
-  - name: paletteTransferRow
-    type: u8
-    offset: 0x111
-  - name: unk_112
-    type: u8
-    count: 0x1A
-    offset: 0x112
-  - name: unk_12C
-    type: u8
-    offset: 0x12C
-  - name: unk_12D
-    type: u8
-    offset: 0x12D
-  - name: unk_12E
-    type: u8
-    count: 0x1A
-    offset: 0x12E
-  - name: unk_148
-    type: u8
-    offset: 0x148
-  - name: unk_149
-    type: u8
-    offset: 0x149
-  - name: unk_14A
-    type: u8
-    count: 0xA6
-    offset: 0x14A
-  - name: unk_1F0
-    type: u8
-    offset: 0x1F0
-  - name: unk_1F1
-    type: u8
-    offset: 0x1F1
-  - name: unk_1F2
-    type: u8
-    offset: 0x1F2
-  - name: unk_1F3
-    type: u8
-    offset: 0x1F3
-  - name: unk_1F4
-    type: u8
-    offset: 0x1F4
-  - name: unk_1F5
-    type: u8
-    offset: 0x1F5
-  - name: unk_1F6
-    type: u8
-    count: 0x16
-    offset: 0x1F6
   - name: unk_20C
     type: u16
     offset: 0x20C
@@ -614,7 +607,7 @@
   - name: timer
     type: u16
     offset: 0x210
-  - name: unk_212
+  - name: indent
     type: u8
     offset: 0x212
   - name: unk_213
@@ -623,7 +616,7 @@
   - name: subStage
     type: u8
     offset: 0x214
-  - name: unk_215
+  - name: numberOfProcessedOam
     type: u8
     offset: 0x215
   - name: unk_216
@@ -650,7 +643,7 @@
   - name: hBlankCodePointer
     type: u8*
     offset: 0x53C
-  loc: include/structs/cutscene.h:38
+  loc: include/structs/cutscene.h:51
 - name: DefaultTransparency
   size: 0x8
   vars:
@@ -666,7 +659,7 @@
   - name: bldcnt
     type: u16
     offset: 0x4
-  loc: include/globals.h:207
+  loc: include/globals.h:226
 - name: DemoData
   size: 0x10
   vars:
@@ -996,6 +989,35 @@
     type: u8
     offset: 0xF
   loc: include/structs/samus.h:42
+- name: EraseSramData
+  size: 0x30
+  vars:
+  - name: currentOption
+    type: u8
+    offset: 0x0
+  - name: nextOption
+    type: u8
+    offset: 0x1
+  - name: language
+    type: u8
+    offset: 0x2
+  - name: timer
+    type: u16
+    offset: 0x4
+  - name: bldcnt
+    type: u16
+    offset: 0x6
+  - name: bldyTarget
+    type: u8
+    offset: 0x8
+  - name: dispcnt
+    type: u16
+    offset: 0xA
+  - name: oam
+    type: struct MenuOam
+    count: 0x3
+    offset: 0xC
+  loc: include/structs/menus/erase_sram.h:7
 - name: EscapeDigits
   size: 0x8
   vars:
@@ -1027,7 +1049,7 @@
   - name: timer
     type: u16
     offset: 0x2
-  loc: include/globals.h:284
+  loc: include/globals.h:303
 - name: EventLocationAndNavigationInfo
   size: 0xC
   vars:
@@ -1064,6 +1086,123 @@
     offset: 0x8
     bits: 0x1
   loc: include/structs/event.h:32
+- name: FileSelectData
+  size: 0x2A4
+  vars:
+  - name: unk_0
+    type: u16
+    offset: 0x0
+  - name: unk_2
+    type: u16
+    offset: 0x2
+  - name: pText
+    type: const u16*
+    offset: 0x4
+  - name: textId
+    type: u16
+    offset: 0x8
+  - name: inputStage
+    type: s16
+    offset: 0xA
+  - name: timer
+    type: u8
+    offset: 0xC
+  - name: helmetPosition
+    type: u8
+    offset: 0xD
+  - name: cursorPosition
+    type: u8
+    offset: 0xE
+  - name: fileCopyTargetSlot
+    type: u8
+    offset: 0xF
+  - name: secondaryCursorPosition
+    type: u8
+    offset: 0x10
+  - name: dispcntAction
+    type: u8
+    offset: 0x11
+  - name: inputExitCode
+    type: s8
+    offset: 0x12
+  - name: indent
+    type: u8
+    offset: 0x13
+  - name: unk_14
+    type: u8
+    offset: 0x14
+  - name: unk_15
+    type: u8
+    offset: 0x15
+  - name: padding_16
+    type: u8
+    count: 0x2
+    offset: 0x16
+  - name: oam
+    type: struct FileSelectOam
+    count: 0x17
+    offset: 0x18
+  - name: padding_29C
+    type: u8
+    count: 0x4
+    offset: 0x29C
+  - name: unk_2A0
+    type: u16
+    offset: 0x2A0
+  loc: include/structs/menus/file_select.h:25
+- name: FileSelectOam
+  size: 0x1C
+  vars:
+  - name: xPosition
+    type: s16
+    offset: 0x0
+  - name: yPosition
+    type: s16
+    offset: 0x2
+  - name: type
+    type: u8
+    offset: 0x4
+  - name: isDrawn
+    type: boolu8
+    offset: 0x5
+  - name: currentAnimationFrame
+    type: u8
+    offset: 0x6
+  - name: animationDurationCounter
+    type: u8
+    offset: 0x7
+  - name: padding_8
+    type: u8
+    offset: 0x8
+  - name: stage
+    type: u8
+    offset: 0x9
+  - name: objMode
+    type: u8
+    offset: 0xA
+  - name: priority
+    type: u8
+    offset: 0xB
+  - name: xFlip
+    type: boolu8
+    offset: 0xC
+  - name: palette
+    type: u8
+    offset: 0xD
+  - name: tile
+    type: u16
+    offset: 0xE
+  - name: padding_10
+    type: u8
+    count: 0x4
+    offset: 0x10
+  - name: pOam
+    type: const struct FrameData*
+    offset: 0x14
+  - name: pFunction
+    type: void (*)(struct FileSelectOam*)
+    offset: 0x18
+  loc: include/structs/menus/file_select.h:6
 - name: FrameData
   size: 0x8
   vars:
@@ -1083,7 +1222,76 @@
   - name: introPlayed
     type: s8
     offset: 0x1
-  loc: include/globals.h:134
+  loc: include/globals.h:152
+- name: GameOverData
+  size: 0x4C
+  vars:
+  - name: unk_0
+    type: u8
+    offset: 0x0
+  - name: stage
+    type: u8
+    offset: 0x1
+  - name: timer
+    type: u8
+    offset: 0x2
+  - name: chosenOption
+    type: u8
+    offset: 0x3
+  - name: oam
+    type: struct GameOverOam
+    count: 0x3
+    offset: 0x4
+  loc: include/structs/game_over.h:27
+- name: GameOverOam
+  size: 0x18
+  vars:
+  - name: xPosition
+    type: s16
+    offset: 0x0
+  - name: yPosition
+    type: s16
+    offset: 0x2
+  - name: type
+    type: u8
+    offset: 0x4
+  - name: isDrawn
+    type: boolu8
+    offset: 0x5
+  - name: currentAnimationFrame
+    type: u8
+    offset: 0x6
+  - name: timer
+    type: u8
+    offset: 0x7
+  - name: unk_C
+    type: u8
+    offset: 0x8
+  - name: ignoreInput
+    type: boolu8
+    offset: 0x9
+  - name: objMode
+    type: u8
+    offset: 0xA
+  - name: priority
+    type: u8
+    offset: 0xB
+  - name: xFlip
+    type: boolu8
+    offset: 0xC
+  - name: palette
+    type: u8
+    offset: 0xD
+  - name: tile
+    type: u16
+    offset: 0xE
+  - name: pOam
+    type: const struct FrameData*
+    offset: 0x10
+  - name: pFunction
+    type: GameOverOamFunc_T
+    offset: 0x14
+  loc: include/structs/game_over.h:9
 - name: HatchData
   size: 0x4
   vars:
@@ -1222,7 +1430,7 @@
     type: u8
     count: 0x200
     offset: 0x280
-  loc: include/globals.h:12
+  loc: include/globals.h:18
 - name: InGameTime
   size: 0x4
   vars:
@@ -1238,7 +1446,7 @@
   - name: frames
     type: u8
     offset: 0x3
-  loc: include/globals.h:163
+  loc: include/globals.h:181
 - name: InGameTimer
   size: 0x4
   vars:
@@ -1385,7 +1593,7 @@
   - name: unk_10
     type: u16
     offset: 0x10
-  loc: include/globals.h:191
+  loc: include/globals.h:210
 - name: LastTankCollected
   size: 0x4
   vars:
@@ -1421,7 +1629,7 @@
   - name: set
     type: u8
     offset: 0x1
-  loc: include/structs/menus/pause_screen.h:178
+  loc: include/structs/menus/pause_screen.h:179
 - name: MenuOam
   size: 0xC
   vars:
@@ -1472,7 +1680,198 @@
     type: u8
     offset: 0xB
     bits: 0x2
-  loc: include/structs/menus/pause_screen.h:8
+  loc: include/structs/menus/pause_screen.h:12
+- name: MiscCutsceneData
+  size: 0x258
+  vars:
+  - name: stage
+    type: u16
+    offset: 0x0
+  - name: unk_2
+    type: u8
+    count: 0x6
+    offset: 0x2
+  - name: timer
+    type: u16
+    offset: 0x8
+  - name: palTransferFlag
+    type: bools16
+    offset: 0xA
+  - name: palIndex
+    type: s16
+    offset: 0xC
+  - name: unk_E
+    type: u16
+    offset: 0xE
+  - name: subStage
+    type: u8
+    offset: 0x10
+  - name: palTimer
+    type: u8
+    offset: 0x11
+  - name: processedOamCount
+    type: u8
+    offset: 0x12
+  - name: unk_13
+    type: u8
+    count: 0x5
+    offset: 0x13
+  - name: oam
+    type: struct MiscCutsceneOam
+    count: 0x10
+    offset: 0x18
+  loc: include/structs/misc_cutscene.h:38
+- name: MiscCutsceneOam
+  size: 0x24
+  vars:
+  - name: xPosition
+    type: s16
+    offset: 0x0
+  - name: yPosition
+    type: s16
+    offset: 0x2
+  - name: scaling
+    type: s16
+    offset: 0x4
+  - name: workX
+    type: s16
+    offset: 0x6
+  - name: workY
+    type: s16
+    offset: 0x8
+  - name: work0
+    type: s16
+    offset: 0xA
+  - name: work1
+    type: s16
+    offset: 0xC
+  - name: work2
+    type: u16
+    offset: 0xE
+  - name: type
+    type: u8
+    offset: 0x10
+  - name: currentAnimationFrame
+    type: u8
+    offset: 0x11
+  - name: animationDurationCounter
+    type: u8
+    offset: 0x12
+  - name: timer
+    type: u8
+    offset: 0x13
+  - name: stage
+    type: u8
+    offset: 0x14
+  - name: rotation
+    type: u8
+    offset: 0x15
+  - name: isDrawn
+    type: boolu32
+    offset: 0x16
+    bits: 0x1
+  - name: affineMode
+    type: u32
+    offset: 0x16
+    bits: 0x2
+  - name: objMode
+    type: u32
+    offset: 0x16
+    bits: 0x2
+  - name: mosaic
+    type: u32
+    offset: 0x16
+    bits: 0x1
+  - name: xFlip
+    type: boolu32
+    offset: 0x16
+    bits: 0x1
+  - name: yFlip
+    type: boolu32
+    offset: 0x16
+    bits: 0x1
+  - name: tile
+    type: u32
+    offset: 0x17
+    bits: 0xA
+  - name: priority
+    type: u32
+    offset: 0x18
+    bits: 0x2
+  - name: palette
+    type: u32
+    offset: 0x18
+    bits: 0x4
+  - name: padding
+    type: u8
+    count: 0x3
+    offset: 0x19
+  - name: pOam
+    type: const struct FrameData*
+    offset: 0x1C
+  - name: pFunction
+    type: MiscCutsceneOamFunc_T
+    offset: 0x20
+  loc: include/structs/misc_cutscene.h:9
+- name: MonologueData
+  size: 0x28C
+  vars:
+  - name: textTileX
+    type: u16
+    offset: 0x0
+  - name: textTileY
+    type: u16
+    offset: 0x2
+  - name: unk_4
+    type: u16
+    offset: 0x4
+  - name: unk_6
+    type: u16
+    offset: 0x6
+  - name: stage
+    type: u16
+    offset: 0x8
+  - name: monologueId
+    type: u16
+    offset: 0xA
+  - name: pText
+    type: const u16*
+    offset: 0xC
+  - name: unk_10
+    type: u16
+    offset: 0x10
+  - name: unk_12
+    type: u16
+    offset: 0x12
+  - name: unk_14
+    type: u16
+    offset: 0x14
+  - name: fadeTimer
+    type: u8
+    offset: 0x16
+  - name: unk_17
+    type: u8
+    offset: 0x17
+  - name: indent
+    type: u8
+    offset: 0x18
+  - name: unk_19
+    type: u8
+    count: 0x3
+    offset: 0x19
+  - name: charPalOffsets1
+    type: s8
+    count: 0xFC
+    offset: 0x1C
+  - name: charPalOffsets2
+    type: u8
+    count: 0xFC
+    offset: 0x118
+  - name: oam
+    type: struct MonologueOam
+    count: 0x5
+    offset: 0x214
+  loc: include/structs/monologue.h:30
 - name: MonologueEvent
   size: 0x8
   vars:
@@ -1495,6 +1894,55 @@
     type: u16
     offset: 0x6
   loc: include/structs/event.h:23
+- name: MonologueOam
+  size: 0x18
+  vars:
+  - name: xPosition
+    type: s16
+    offset: 0x0
+  - name: yPosition
+    type: s16
+    offset: 0x2
+  - name: type
+    type: u8
+    offset: 0x4
+  - name: isDrawn
+    type: boolu8
+    offset: 0x5
+  - name: currentAnimationFrame
+    type: u8
+    offset: 0x6
+  - name: animationDurationCounter
+    type: u8
+    offset: 0x7
+  - name: timer
+    type: u8
+    offset: 0x8
+  - name: stage
+    type: u8
+    offset: 0x9
+  - name: objMode
+    type: u8
+    offset: 0xA
+  - name: priority
+    type: u8
+    offset: 0xB
+  - name: xFlip
+    type: boolu8
+    offset: 0xC
+  - name: palette
+    type: u8
+    offset: 0xD
+  - name: tile
+    type: u16
+    offset: 0xE
+  - name: pOam
+    type: const struct FrameData*
+    offset: 0x10
+  - name: pFunction
+    type: MonologueOamFunc_T
+    offset: 0x14
+  loc: include/structs/monologue.h:12
 - name: MultiSpriteData
   size: 0x8
   vars:
@@ -1606,6 +2054,104 @@
     type: u8
     offset: 0x2
   loc: include/structs/audio.h:251
+- name: NavConversationPopUp
+  size: 0xC
+  vars:
+  - name: pGraphics
+    type: const u8*
+    offset: 0x0
+  - name: stage
+    type: u8
+    offset: 0x4
+  - name: popUpSlot
+    type: u8
+    offset: 0x5
+  - name: popUpId
+    type: u8
+    offset: 0x6
+  - name: timer
+    type: u8
+    offset: 0x7
+  - name: animation
+    type: u8
+    offset: 0x8
+  - name: paletteFade
+    type: u8
+    offset: 0x9
+  loc: include/structs/menus/pause_screen.h:33
+- name: NavConversationPopUpSet
+  size: 0x4
+  vars:
+  - name: conversationNumber
+    type: s8
+    offset: 0x0
+  - name: popUp1
+    type: u8
+    offset: 0x1
+  - name: popUp2
+    type: u8
+    offset: 0x2
+  - name: popUp3
+    type: u8
+    offset: 0x3
+  loc: include/structs/menus/pause_screen.h:205
+- name: NavPopUpGraphicsInfo
+  size: 0x18
+  vars:
+  - name: pAnimation
+    type: const u8 (*)[0x2]
+    offset: 0x0
+  - name: frameCount
+    type: u8
+    offset: 0x4
+  - name: pPalette
+    type: const u16*
+    offset: 0x8
+  - name: pAnimColors
+    type: const u16*
+    offset: 0xC
+  - name: animColorDelay
+    type: u8
+    offset: 0x10
+  - name: tileRowCount
+    type: u8
+    offset: 0x11
+    bits: 0x4
+  - name: vramRowOffset
+    type: u8
+    offset: 0x11
+    bits: 0x4
+  - name: rowSize
+    type: u8
+    offset: 0x12
+    bits: 0x4
+  - name: unk_12_4
+    type: u8
+    offset: 0x12
+    bits: 0x4
+  - name: pGraphics
+    type: const u32*
+    offset: 0x14
+  loc: include/structs/menus/pause_screen.h:192
+- name: NavTargetLocationInfo
+  size: 0x8
+  vars:
+  - name: conversationNumber
+    type: s8
+    offset: 0x0
+  - name: navTargetLocation
+    type: u8
+    offset: 0x1
+  - name: mapX
+    type: u8
+    offset: 0x2
+  - name: mapY
+    type: u8
+    offset: 0x3
+  - name: targetTextDirection
+    type: u8
+    offset: 0x4
+  loc: include/structs/menus/pause_screen.h:184
 - name: NavigationRoomHatchLockEvent
   size: 0x4
   vars:
@@ -1701,6 +2247,70 @@
     offset: 0x3
     bits: 0x1
   loc: include/structs/connection.h:44
+- name: NonGameplayRamUnused
+  size: 0x170
+  vars:
+  - name: padding_0
+    type: u8
+    count: 0x110
+    offset: 0x0
+  - name: unk_110
+    type: u8
+    count: 0x4
+    offset: 0x110
+  - name: padding_114
+    type: u8
+    count: 0x6
+    offset: 0x114
+  - name: unk_11A
+    type: u8
+    offset: 0x11A
+  - name: padding_11B
+    type: u8
+    count: 0x11
+    offset: 0x11B
+  - name: unk_12C
+    type: u8
+    count: 0x4
+    offset: 0x12C
+  - name: padding_130
+    type: u8
+    count: 0x6
+    offset: 0x130
+  - name: unk_136
+    type: u8
+    offset: 0x136
+  - name: padding_137
+    type: u8
+    count: 0x11
+    offset: 0x137
+  - name: unk_148
+    type: u8
+    count: 0x4
+    offset: 0x148
+  - name: padding_14C
+    type: u8
+    count: 0x6
+    offset: 0x14C
+  - name: unk_152
+    type: u8
+    offset: 0x152
+  - name: padding_153
+    type: u8
+    count: 0x11
+    offset: 0x153
+  - name: unk_164
+    type: u8
+    count: 0x4
+    offset: 0x164
+  - name: padding_168
+    type: u8
+    count: 0x6
+    offset: 0x168
+  - name: unk_16E
+    type: u8
+    offset: 0x16E
+  loc: include/structs/non_gameplay_ram_unused.h:6
 - name: OamData__all
   size: 0x8
   vars:
@@ -1888,16 +2498,16 @@
 - name: PauseScreenData
   size: 0x288
   vars:
-  - name: unk_0
+  - name: screenType
     type: u8
     offset: 0x0
-  - name: unk_1
+  - name: objectiveTextBoxStage
     type: u8
     offset: 0x1
   - name: enableDebug
     type: u8
     offset: 0x2
-  - name: typeFlags
+  - name: navConvStatus
     type: u16
     offset: 0x4
   - name: timer
@@ -1906,78 +2516,72 @@
   - name: subMenuStage
     type: u8
     offset: 0x7
-  - name: unk_8
+  - name: scrollToTargetTimer
     type: u8
     offset: 0x8
-  - name: unk_9
+  - name: scrollToTargetStage
     type: u8
     offset: 0x9
-  - name: unk_A
+  - name: popUpTimer
     type: u8
     offset: 0xA
-  - name: unk_B
+  - name: popUpStage
     type: u8
     offset: 0xB
-  - name: unk_C
+  - name: textCharIndex
     type: u16
     offset: 0xC
-  - name: unk_E
-    type: u16
-    count: 0x4
+  - name: textWork
+    type: u16 [0x2]
+    count: 0x2
     offset: 0xE
   - name: navConvCharacterWidth
     type: u8
     offset: 0x16
-  - name: unk_17
+  - name: navSpeaker
     type: u8
     offset: 0x17
-  - name: unk_18
+  - name: textBox
     type: u8
     offset: 0x18
-  - name: unk_19
+  - name: textCursorOamIndex
     type: u8
     offset: 0x19
-  - name: unk_1A
-    type: u8
+  - name: ignoreHeldInput
+    type: boolu8
     offset: 0x1A
-  - name: unk_1B
+  - name: navPortrait
     type: u8
     offset: 0x1B
-  - name: unk_1C
+  - name: navConvMode
     type: u8
     offset: 0x1C
-  - name: unk_1D
+  - name: textSpeed
     type: u8
     offset: 0x1D
-  - name: unk_1E
+  - name: textColor
     type: u8
     offset: 0x1E
-  - name: unk_1F
+  - name: textDelayTimer
     type: u8
     offset: 0x1F
-  - name: unk_20
+  - name: objectiveCharTimer
     type: u8
     offset: 0x20
-  - name: unk_21
+  - name: objectiveCharIndex
     type: u8
     offset: 0x21
   - name: navConvTextIndent
     type: u16
     offset: 0x22
-  - name: unk_24
+  - name: objectivePromptStage
     type: u8
     offset: 0x24
-  - name: unk_25
+  - name: objectivePromptSelection
     type: u8
     offset: 0x25
-  - name: unk_26
-    type: u8
-    offset: 0x26
-  - name: unk_27
-    type: u8
-    offset: 0x27
-  - name: unk_28
-    type: struct PSD_28
+  - name: subState
+    type: struct PauseScreenSubState
     offset: 0x28
   - name: oam
     type: struct MenuOam
@@ -1992,7 +2596,7 @@
   - name: navTargetArea
     type: u8
     offset: 0x20E
-  - name: unk_20F
+  - name: navTargetState
     type: u8
     offset: 0x20F
   - name: mapX
@@ -2007,38 +2611,14 @@
   - name: navTargetTextDirection
     type: u8
     offset: 0x213
-  - name: pNavConvPopUpGraphicsPointer
-    type: const u32*
+  - name: navConvPopUp
+    type: struct NavConversationPopUp
     offset: 0x214
-  - name: currentPopUp
-    type: u8
-    offset: 0x218
-  - name: unk_219
-    type: u8
-    offset: 0x219
-  - name: unk_21A
-    type: u8
-    offset: 0x21A
-  - name: unk_21B
-    type: u8
-    offset: 0x21B
-  - name: unk_21C
-    type: u8
-    offset: 0x21C
-  - name: unk_21D
-    type: u8
-    offset: 0x21D
-  - name: unk_21E
-    type: u8
-    offset: 0x21E
-  - name: unk_21F
-    type: u8
-    offset: 0x21F
   - name: conversationNumber
     type: u8
     offset: 0x220
   - name: conversationOnRepeat
-    type: u8
+    type: boolu8
     offset: 0x221
   - name: unk_222
     type: u8
@@ -2046,10 +2626,10 @@
   - name: unk_223
     type: u8
     offset: 0x223
-  - name: unk_224
+  - name: minimapTileColorIndex
     type: u8
     offset: 0x224
-  - name: unk_225
+  - name: minimapTileColorTimer
     type: u8
     offset: 0x225
   - name: unk_226
@@ -2058,10 +2638,10 @@
   - name: unk_227
     type: u8
     offset: 0x227
-  - name: unk_228
+  - name: popUpColorIndex
     type: u8
     offset: 0x228
-  - name: unk_229
+  - name: popUpColorTimer
     type: u8
     offset: 0x229
   - name: unk_22A
@@ -2070,10 +2650,10 @@
   - name: unk_22B
     type: u8
     offset: 0x22B
-  - name: unk_22C
+  - name: bgAnimatedPalRow
     type: u8
     offset: 0x22C
-  - name: unk_22D
+  - name: bgAnimatedPalTimer
     type: u8
     offset: 0x22D
   - name: unk_22E
@@ -2088,13 +2668,13 @@
   - name: downloadMapStage
     type: u8
     offset: 0x231
-  - name: unk_232
+  - name: downloadMapScanLineRow
     type: u8
     offset: 0x232
-  - name: downloadMapCurrentLine
+  - name: downloadMapCurrentRow
     type: u8
     offset: 0x233
-  - name: unk_234
+  - name: downloadMapTrailingLine
     type: u8
     offset: 0x234
   - name: unk_235
@@ -2106,10 +2686,10 @@
   - name: unk_237
     type: u8
     offset: 0x237
-  - name: unk_238
+  - name: bottomTextBoxOamStage
     type: u8
     offset: 0x238
-  - name: unk_239
+  - name: bottomTextBoxOamTimer
     type: u8
     offset: 0x239
   - name: unk_23A
@@ -2118,10 +2698,10 @@
   - name: unk_23B
     type: u8
     offset: 0x23B
-  - name: unk_23C
+  - name: topTextBoxOamStage
     type: u8
     offset: 0x23C
-  - name: unk_23D
+  - name: topTextBoxOamTimer
     type: u8
     offset: 0x23D
   - name: unk_23E
@@ -2130,61 +2710,16 @@
   - name: unk_23F
     type: u8
     offset: 0x23F
-  - name: unk_240
-    type: u8
+  - name: bslDiagram
+    type: struct BslDiagram
     offset: 0x240
-  - name: unk_241
-    type: u8
-    offset: 0x241
-  - name: unk_242
-    type: u8
-    offset: 0x242
-  - name: unk_243
-    type: u8
-    offset: 0x243
-  - name: unk_244
-    type: u8
-    offset: 0x244
-  - name: unk_245
-    type: u8
-    offset: 0x245
-  - name: unk_246
-    type: u8
-    offset: 0x246
-  - name: unk_247
-    type: u8
-    offset: 0x247
-  - name: unk_248
-    type: u8
-    offset: 0x248
-  - name: unk_249
-    type: u8
-    offset: 0x249
-  - name: unk_24A
-    type: u8
-    offset: 0x24A
-  - name: unk_24B
-    type: u8
-    offset: 0x24B
-  - name: unk_24C
-    type: u8
-    offset: 0x24C
-  - name: unk_24D
-    type: u8
-    offset: 0x24D
-  - name: unk_24E
-    type: u8
-    offset: 0x24E
-  - name: unk_24F
-    type: u8
-    offset: 0x24F
-  - name: unk_250
+  - name: transitionFlags
     type: u8
     offset: 0x250
-  - name: unk_251
+  - name: transitionStage
     type: u8
     offset: 0x251
-  - name: unk_252
+  - name: transitionTimer
     type: u8
     offset: 0x252
   - name: window1Size
@@ -2208,16 +2743,16 @@
   - name: mapViewY
     type: s8
     offset: 0x259
-  - name: unk_25A
+  - name: mapRightEdge
     type: s8
     offset: 0x25A
-  - name: unk_25B
+  - name: mapLeftEdge
     type: s8
     offset: 0x25B
-  - name: unk_25C
+  - name: mapTopEdge
     type: s8
     offset: 0x25C
-  - name: unk_25D
+  - name: mapBottomEdge
     type: s8
     offset: 0x25D
   - name: canScrollRight
@@ -2238,13 +2773,13 @@
   - name: unk_263
     type: u8
     offset: 0x263
-  - name: unk_264
-    type: u8
+  - name: closeUpActive
+    type: boolu8
     offset: 0x264
-  - name: unk_265
+  - name: closeUpStage
     type: u8
     offset: 0x265
-  - name: unk_266
+  - name: closeUpTimer
     type: u8
     offset: 0x266
   - name: unk_267
@@ -2268,7 +2803,7 @@
   - name: bldalphaBackup
     type: u16
     offset: 0x272
-  - name: unk_274
+  - name: tankDisplayMode
     type: u8
     offset: 0x274
   - name: maxEnergyTanks
@@ -2316,10 +2851,17 @@
   - name: unk_283
     type: u8
     offset: 0x283
-  - name: unk_284
+  - name: lastDrawnIgtMinutes
     type: u8
     offset: 0x284
-  loc: include/structs/menus/pause_screen.h:32
+  loc: include/structs/menus/pause_screen.h:58
+- name: PauseScreenSubState
+  size: 0x4
+  vars:
+  - name: state
+    type: u8
+    offset: 0x0
+  loc: include/structs/menus/pause_screen.h:29
 - name: PowerBomb
   size: 0x14
   vars:
@@ -3189,6 +3731,56 @@
     count: 0x1200
     offset: 0x0
   loc: include/structs/save_file.h:11
+- name: SaveFileInfo
+  size: 0x14
+  vars:
+  - name: exists
+    type: boolu8
+    offset: 0x0
+  - name: corruptionFlag
+    type: boolu8
+    offset: 0x1
+  - name: currentArea
+    type: u8
+    offset: 0x2
+  - name: currentEvent
+    type: u8
+    offset: 0x3
+  - name: currentEnergy
+    type: u16
+    offset: 0x4
+  - name: maxEnergy
+    type: u16
+    offset: 0x6
+  - name: currentMissiles
+    type: u16
+    offset: 0x8
+  - name: maxMissiles
+    type: u16
+    offset: 0xA
+  - name: unk_C
+    type: u8
+    offset: 0xC
+  - name: igtHours
+    type: u8
+    offset: 0xD
+  - name: igtMinutes
+    type: u8
+    offset: 0xE
+  - name: unk_F
+    type: u8
+    offset: 0xF
+  - name: completedGame
+    type: bools8
+    offset: 0x10
+  - name: introPlayed
+    type: bools8
+    offset: 0x11
+  - name: unk_12
+    type: u8
+    count: 0x2
+    offset: 0x12
+  loc: include/globals.h:310
 - name: ScreenBlockPadding
   size: 0x8
   vars:
@@ -3436,27 +4028,32 @@
     type: u32
     offset: 0x18
     bits: 0x2
-  - name: unk_18_3
-    type: u8
+  - name: objMode
+    type: u32
     offset: 0x18
     bits: 0x2
-  - name: unk_18_5
-    type: u8
+  - name: mosaic
+    type: u32
     offset: 0x18
     bits: 0x1
-  - name: unk_19
-    type: u8
+  - name: xFlip
+    type: u32
+    offset: 0x18
+    bits: 0x1
+  - name: yFlip
+    type: u32
+    offset: 0x18
+    bits: 0x1
+  - name: tileNumber
+    type: u32
     offset: 0x19
-  - name: unk_1A_0
-    type: u8
-    offset: 0x1A
-    bits: 0x2
+    bits: 0xA
   - name: priority
-    type: u8
+    type: u32
     offset: 0x1A
     bits: 0x2
-  - name: unk_1A_4
-    type: u8
+  - name: palette
+    type: u32
     offset: 0x1A
     bits: 0x4
   - name: unk_1B
@@ -3466,9 +4063,9 @@
     type: const struct FrameData*
     offset: 0x1C
   - name: pFunction
-    type: void*
+    type: void (*)(struct SpecialCutsceneOam*)
     offset: 0x20
-  loc: include/structs/cutscene.h:8
+  loc: include/structs/cutscene.h:20
 - name: SpriteData
   size: 0x38
   vars:
@@ -4128,7 +4725,7 @@
   - name: unk_1
     type: u8
     offset: 0x1
-  loc: include/globals.h:276
+  loc: include/globals.h:295
 - name: Unk_3004e4c
   size: 0xC
   vars:
@@ -4219,4 +4816,4 @@
   - name: timer
     type: u8
     offset: 0x4
-  loc: include/globals.h:141
+  loc: include/globals.h:159
