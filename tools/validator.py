@@ -1,4 +1,5 @@
 import argparse
+from collections import defaultdict
 import json
 import os
 import sys
@@ -7,6 +8,7 @@ from jsonschema import Draft7Validator
 from referencing import Registry, Resource
 
 from constants import *
+from info.info_entry import CAT_TO_STR, DataEntry
 import info.info_file_utils as ifu
 
 
@@ -42,7 +44,7 @@ def output_yamls() -> None:
     yaml_files = []
     for game in GAMES:
         for map_type in MAP_TYPES:
-            paths = ifu.find_yaml_files(game, map_type, True)
+            paths = ifu.find_yaml_files(game, map_type)
             yaml_files += [(p, map_type) for p in paths]
     # Parse files and output
     for path, map_type in yaml_files:
@@ -51,6 +53,18 @@ def output_yamls() -> None:
         ifile.sort()
         ifu.write_info_file(path, map_type, ifile)
     print("Output YAML files")
+
+
+def sort_data_by_category(game: str) -> None:
+    data: list[DataEntry] = ifu.get_info_file_from_yaml(game, MAP_DATA)
+    data_by_cat = defaultdict(list)
+    for entry in data:
+        cat = CAT_TO_STR[entry.cat] if entry.cat else MAP_DATA
+        data_by_cat[cat].append(entry)
+    dir_path = os.path.join(YAML_PATH, game, MAP_DATA)
+    for cat, entries in data_by_cat.items():
+        path = os.path.join(dir_path, f"{cat}{YAML_EXT}")
+        ifu.write_info_file(path, MAP_DATA, entries)
 
 
 def output_jsons() -> None:
@@ -79,18 +93,25 @@ def output_refs_jsons() -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("-v", "--validate", action="store_true")
-    parser.add_argument("-y", "--yaml", action="store_true")
-    parser.add_argument("-j", "--json", action="store_true")
+    subparsers = parser.add_subparsers(dest="command")
+
+    subparsers.add_parser("validate")
+    
+    subparsers.add_parser("yaml")
+    
+    subparsers.add_parser("json")
+    
+    sort_parser = subparsers.add_parser("sortdata")
+    sort_parser.add_argument("game", type=str)
+
     args = parser.parse_args()
 
-    if len(sys.argv) <= 1:
-        parser.print_help()
-        quit()
-    if args.validate:
+    if args.command == "validate":
         validate_files()
-    if args.yaml:
+    elif args.command == "yaml":
         output_yamls()
-    if args.json:
+    elif args.command == "json":
         output_jsons()
+    elif args.command == "sort_data":
+        sort_data_by_category(args.game)
     print("Done")
